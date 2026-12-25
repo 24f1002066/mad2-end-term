@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MAD-2 PYQ lab</title>
+<meta name="description" content="Practise MAD-2 past-paper questions with explanations, a timed mock test and a JavaScript console.">
+<meta name="author" content="Abhishek Yadav">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c419e'/%3E%3Cpath d='M8 24V9l8 9 8-9v15' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#3d4a5c,#0b0f15);--bg:light-dark(#fdfdfa,#161c24);--grid:light-dark(#e3ebf3,#1f2832);--ink:light-dark(#1d2530,#e4e9ef);--soft:light-dark(#55606e,#a5b0bd);--blue:light-dark(#1c419e,#93b6ff);--red:light-dark(#b81f34,#ff919a);--green:light-dark(#17693f,#7fd6a2);--ok:light-dark(#dcf1e4,#173626);--no:light-dark(#fbe1e3,#401d23);--hi:light-dark(#fff1a8,#4d4300);--code:light-dark(#f1f4f9,#0f141b);--line:light-dark(#c3cfdb,#364353)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:7px;padding:6px 16px}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+code,pre,textarea,.out{font-family:"JetBrains Mono",Consolas,monospace;font-variant-ligatures:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{color:#fff;max-width:1320px;margin:0 auto;padding:16px 20px 12px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+h1{font:700 40px/1 Caveat,cursive;margin:0 auto 0 0}.top select{min-height:44px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);padding:4px 8px;font-size:16px;max-width:100%}
+.top select,.top button{color:var(--ink)}.top label{font-size:15px;display:flex;align-items:center;gap:8px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px 30px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start}
+.sheet{background:var(--bg);padding:20px 24px 24px;border-radius:4px;box-shadow:0 5px 16px #0005}
+@media(max-width:940px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 0 20px}.sheet{padding:16px 14px 20px}.top{padding:14px}h1{width:100%}}
+@media(max-width:560px){.top label{flex:1 1 40%;flex-direction:column;align-items:stretch;gap:2px}.top select{width:100%}.top button{flex:1 1 40%;align-self:end}}
+</style>
+<style>.go{max-width:1320px;margin:0 auto;padding:8px 20px 0;display:flex;gap:24px}.go a{color:#fff;min-height:44px;display:flex;align-items:center}.go a[aria-current]{text-decoration:none;font-weight:700}@media(max-width:940px){.go{padding:6px 14px 0}}</style><nav class="go" aria-label="Site"><a href="index.html">Home</a><a href="notebook.html">Notebook</a><a href="lab.html" aria-current="page">PYQ lab</a></nav><header class="top"><h1>MAD-2 PYQ lab</h1>
+<label>Unit <select id="f-unit"></select></label><label>Paper <select id="f-paper"></select></label><label>Show <select id="f-state"><option value="all">all questions</option><option value="new">not answered</option><option value="bad">answered wrong</option><option value="key">key disputed</option><option value="run">runnable code</option></select></label>
+<button id="b-mock">Start mock test</button></header>
+<div class="wrap">
+<style>
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--soft);font-size:15px;margin-bottom:8px}.meta b{color:var(--ink)}
+.qt{font-size:18px;margin:0 0 12px}.sheet code{font-size:.88em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre.src{background:var(--code);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.55;overflow:auto;max-height:460px;margin:0 0 10px;tab-size:2}
+.opts{border:0;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opts button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;text-align:left;align-items:start;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts .k{width:28px;height:28px;border:1.5px solid var(--soft);border-radius:50%;display:grid;place-items:center;font-size:14px}.multi .k{border-radius:5px}
+.opts [aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.opts [aria-pressed=true] .k{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.opts .no[aria-pressed=true],.opts .ok[aria-pressed=true]{box-shadow:none}.opts .ok{background:var(--ok);border-color:var(--green)}.opts .no{background:var(--no);border-color:var(--red)}.opts button:disabled{opacity:1}.opts em{font-style:normal;font-weight:700;font-size:14px}
+.num{display:flex;gap:10px;align-items:center}.num input{font:inherit;width:120px;min-height:44px;padding:4px 10px;border:1.5px solid var(--soft);border-radius:7px;background:var(--bg);color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.act .sp{margin-left:auto}
+.why{margin-top:16px;border-top:2px solid var(--line);padding-top:12px}.why h2{margin:0 0 4px;font:700 28px/1.1 Caveat,cursive}.why.good h2{color:var(--green)}.why.bad h2{color:var(--red)}.why p{margin:0 0 10px}.why .key{background:var(--hi);padding:10px 14px;border-radius:5px}
+.pal{margin-top:20px;border-top:2px solid var(--line);padding-top:12px}.pal p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.grid{display:flex;flex-wrap:wrap;gap:6px}.grid button{width:44px;min-height:44px;padding:0;font-size:15px}.grid .ok{background:var(--ok);border-color:var(--green)}.grid .no{background:var(--no);border-color:var(--red)}.grid .pick{background:var(--hi)}.grid [aria-current=true]{outline:3px solid var(--blue);outline-offset:1px;font-weight:700}
+.res{font-size:18px}.res b.big{font:700 54px/1 Caveat,cursive;color:var(--blue);display:block;margin:0 0 6px}
+</style>
+<main class="sheet"><div id="card" aria-live="polite"></div><div class="pal"><p id="stat"></p><div class="grid" id="grid"></div><p style="margin-top:12px"><button id="b-reset">Clear my answers</button></p></div></main>
+<style>
+.con{background:#1b222c;color:#e6ebf1;border-radius:4px;box-shadow:0 5px 16px #0005;position:sticky;top:12px;display:flex;flex-direction:column;height:calc(100vh - 24px);max-height:880px;color-scheme:dark}
+.con header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #3a4655}.con h2{font:700 28px/1 Caveat,cursive;margin:0 auto 0 0}
+.con button,.con select{background:#2a3441;border:1.5px solid #4a586a;color:#e6ebf1;border-radius:7px;min-height:44px;padding:4px 14px;max-width:190px}.con #b-run{background:#8fd6ae;border-color:#8fd6ae;color:#10231a;font-weight:700}
+.con textarea{flex:1.25;min-height:170px;resize:none;border:0;background:#1b222c;color:#e6ebf1;padding:12px 14px;font-size:16px;line-height:1.55;tab-size:2;white-space:pre;overflow:auto}
+.con textarea:focus-visible{outline-offset:-3px}
+.out{flex:1;min-height:150px;overflow:auto;border-top:1px solid #3a4655;padding:10px 14px;font-size:14.5px;line-height:1.55;background:#141a22}
+.out div{white-space:pre-wrap;overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.out small{color:#8d9bab;font-size:13px}.out .er{color:#ffa3a9}.out .dim{color:#a7b3c0}
+.con footer{font-size:14px;color:#a7b3c0;padding:8px 14px;border-top:1px solid #3a4655}
+@media(min-width:941px){.con #b-back{display:none}}
+@media(max-width:940px){.con{position:static;height:640px}}
+</style>
+<section class="con" id="console" aria-label="JavaScript console"><header><h2>Console</h2><select id="c-ex" aria-label="Load an example"></select><button id="b-back">Question</button><button id="b-clear">Clear</button><button id="b-run">Run</button></header>
+<textarea id="c-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript code"></textarea><div class="out" id="c-out" role="log" aria-live="polite"></div>
+<footer>Ctrl + Enter runs the code. The small time shows when a line printed. fetch and storage are simulated: add ?status=404 to a URL to get a 404.</footer></section>
+</div>
+<script src="questions.js"></script>
+<script>{
+const el=i=>document.getElementById(i),U={js:'JavaScript',vue:'Vue',route:'Router and Vuex',api:'APIs and security',async:'Async and messaging',perf:'Performance and Git'},KEY='mad2-lab';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={done:{},cur:null,mock:null,code:null};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));if(S.mock)S.mock.ids=S.mock.ids.filter(i=>byId[i]);
+let list=[],at=0,pick=[],tick;
+const count=f=>QUESTIONS.filter(f).length;
+el('f-unit').innerHTML='<option value="">all units ('+QUESTIONS.length+')</option>'+Object.entries(U).map(([k,v])=>`<option value="${k}">${v} (${count(q=>q.t===k)})</option>`).join('');
+el('f-paper').innerHTML='<option value="">all papers</option>'+[...new Set(QUESTIONS.map(q=>q.s))].sort().map(p=>`<option>${esc(p)}</option>`).join('');
+const right=(q,p)=>q.n!==undefined?String(p[0]??'').trim()===q.n:p.length===q.a.length&&q.a.every(i=>p.includes(i));
+const mocking=()=>S.mock&&!S.mock.end;
+const ans=id=>S.mock?S.mock.ans[id]:S.done[id];
+function filter(keep){
+  if(S.mock)list=S.mock.ids.map(i=>byId[i]);
+  else{const u=el('f-unit').value,p=el('f-paper').value,s=el('f-state').value;
+    list=QUESTIONS.filter(q=>(!u||q.t===u)&&(!p||q.s===p)&&(s==='all'||s==='new'&&!S.done[q.id]||s==='bad'&&S.done[q.id]&&!right(q,S.done[q.id])||s==='key'&&q.k||s==='run'&&q.r))}
+  at=Math.max(0,keep?list.findIndex(q=>q.id===S.cur):0);show()}
+function show(){
+  const m=S.mock,q=list[at];clearInterval(tick);
+  for(const i of['f-unit','f-paper','f-state'])el(i).disabled=!!m;el('b-mock').textContent=m?'Leave mock test':'Start mock test';
+  if(!q){el('card').innerHTML='<p class="qt">No questions match these filters. Choose a different unit, paper or status.</p>';pal();return}
+  S.cur=q.id;save();const given=ans(q.id),open=!mocking()&&!!given;pick=given?[...given]:[];
+  const good=open&&right(q,given);
+  let h='';
+  if(m&&m.end)h+=result();
+  h+=`<div class="meta"><b>Question ${at+1} of ${list.length}</b><span>${U[q.t]}</span><span>${esc(q.s)}</span><span>${q.m} marks</span>${m&&!m.end?'<span id="clock"></span>':''}</div><p class="qt">${q.q}</p>`;
+  if(q.c)h+=`<pre class="src" tabindex="0">${esc(q.c)}</pre>`+(q.r&&!mocking()?'<button id="b-load">Open in console</button>':'');
+  if(q.n!==undefined)h+=`<div class="opts num"><label for="numans">Your answer</label><input id="numans" inputmode="numeric" autocomplete="off" value="${esc(pick[0]??'')}" ${open?'disabled':''}></div>`+(open&&!good?`<p>Correct answer: <b>${q.n}</b></p>`:'');
+  else h+=`<div class="opts ${q.x?'multi':''}">`+q.o.map((o,i)=>{const on=pick.includes(i),c=q.a.includes(i);return `<button data-i="${i}" aria-pressed="${on}" class="${open?(c?'ok':on?'no':''):''}" ${open?'disabled':''}><span class="k">${'ABCDEFGH'[i]}</span><span>${o}</span><em>${open?(c?'Correct':on?'Your pick':''):''}</em></button>`}).join('')+'</div>';
+  h+='<div class="act">'+(!open&&!mocking()?`<button class="main" id="b-check">Check answer</button>`:'')+(open&&!m?'<button id="b-again">Try again</button>':'')+(mocking()?'<button class="main" id="b-submit">Submit mock test</button>':'')+`<button class="sp" id="b-prev" ${at?'':'disabled'}>Previous</button><button id="b-next" ${at<list.length-1?'':'disabled'}>Next</button></div>`;
+  if(open||m&&m.end)h+=`<div class="why ${good?'good':'bad'}"><h2>${given?(good?'Correct':'Not quite'):'Not answered'}</h2>${!given&&q.a?`<p>Answer: <b>${q.a.map(i=>'ABCDEFGH'[i]).join(', ')}</b></p>`:''}<p>${q.e}</p>${q.k?`<p class="key"><b>About the official key.</b> ${q.k}</p>`:''}</div>`;
+  el('card').innerHTML=h;pal();
+  if(mocking()){const t=()=>{const left=Math.max(0,m.start+m.mins*6e4-Date.now()),c=el('clock');if(c)c.innerHTML='<b>'+Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0')+'</b> left';if(!left)finish()};tick=setInterval(t,1000);t()}
+}
+function pal(){
+  const m=S.mock;el('grid').innerHTML=list.map((q,i)=>{const g=ans(q.id),c=!g?'':mocking()?'pick':right(q,g)?'ok':'no';return `<button data-n="${i}" class="${c}" ${i===at?'aria-current="true"':''} aria-label="Question ${i+1}${c==='ok'?', correct':c==='no'?', wrong':c?', answered':''}">${i+1}</button>`}).join('');
+  const d=list.filter(q=>ans(q.id)),r=d.filter(q=>right(q,ans(q.id)));
+  el('stat').textContent=mocking()?`${d.length} of ${list.length} answered`:`${d.length} of ${list.length} answered, ${r.length} correct`;el('b-reset').hidden=!!m}
+function result(){const q=S.mock.ids.map(i=>byId[i]),tot=q.reduce((t,x)=>t+x.m,0),got=q.reduce((t,x)=>t+(S.mock.ans[x.id]&&right(x,S.mock.ans[x.id])?x.m:0),0);
+  const per=Object.keys(U).map(k=>{const z=q.filter(x=>x.t===k);return z.length?`${U[k]} ${z.filter(x=>S.mock.ans[x.id]&&right(x,S.mock.ans[x.id])).length}/${z.length}`:''}).filter(Boolean).join(', ');
+  return `<div class="res"><b class="big">${got} of ${tot} marks</b><p>Correct by unit: ${per}. Use the numbers below to review each question.</p></div>`}
+function finish(){if(!mocking())return;S.mock.end=Date.now();for(const i of S.mock.ids)if(S.mock.ans[i])S.done[i]=S.mock.ans[i];at=0;save();show()}
+const store=()=>{const v=pick.filter(x=>x!=='');if(S.mock){if(v.length)S.mock.ans[S.cur]=v;else delete S.mock.ans[S.cur]}save()};
+el('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=list[at];
+  if(b.dataset.i!==undefined){const i=+b.dataset.i;pick=q.x?(pick.includes(i)?pick.filter(x=>x!==i):[...pick,i]):[i];el('card').querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',pick.includes(+x.dataset.i)));if(mocking()){store();pal()}return}
+  if(b.id==='b-check'){if(!pick.filter(x=>x!=='').length){b.textContent='Choose an answer first';return}S.done[q.id]=pick;save();show()}
+  if(b.id==='b-again'){delete S.done[q.id];save();show()}
+  if(b.id==='b-prev'){at--;show()}if(b.id==='b-next'){at++;show()}
+  if(b.id==='b-submit'){if(b.dataset.s)finish();else{b.dataset.s=1;b.textContent='Press again to submit'}}
+  if(b.id==='b-load'){load(q.c);if(innerWidth<941)el('console').scrollIntoView()}});
+el('card').addEventListener('input',e=>{if(e.target.id==='numans'){pick=[e.target.value.trim()];if(mocking()){store();pal()}}});
+el('grid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){at=+b.dataset.n;show();if(innerWidth<941)el('card').scrollIntoView()}});
+for(const i of['f-unit','f-paper','f-state'])el(i).onchange=()=>filter();
+el('b-mock').onclick=()=>{if(S.mock)S.mock=null;else{const mix={js:9,vue:6,route:5,api:4,async:4,perf:2},ids=[];for(const k in mix){const z=QUESTIONS.filter(q=>q.t===k);for(let i=z.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[z[i],z[j]]=[z[j],z[i]]}ids.push(...z.slice(0,mix[k]).map(q=>q.id))}S.mock={ids,ans:{},start:Date.now(),mins:60}}save();filter()};
+el('b-reset').onclick=e=>{const b=e.target;if(b.dataset.s){S.done={};delete b.dataset.s;b.textContent='Clear my answers';save();filter(true)}else{b.dataset.s=1;b.textContent='Press again to clear everything'}};
+// ---------- console ----------
+const EX={'Event loop order':"console.log('1');\nsetTimeout(() => console.log('timer'), 0);\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('2');",'this in three ways':"const obj = {\n  n: 1,\n  normal() { return this.n; },\n  arrow: () => this.n\n};\nconst out = obj.normal;\nconsole.log(obj.normal(), obj.arrow(), out());",'Closure counter':"function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst a = makeCounter(), b = makeCounter();\nconsole.log(a(), a(), b());",'Shallow copy':"const item = { name: 'Pen', info: { price: 10 } };\nconst copy = { ...item };\ncopy.name = 'Ink';\ncopy.info.price = 50;\nconsole.log(item);",'Promise chain':"Promise.resolve(2)\n  .then(n => { throw n * 5; })\n  .catch(e => e + 1)\n  .then(n => console.log(n))\n  .finally(() => console.log('done'));",'fetch and a 404':"async function get(url) {\n  const res = await fetch(url);\n  console.log(res.status, res.ok);\n  console.log(await res.json());\n}\nget('/api/data').then(() => get('/api/data?status=404'));",'Mini store (like Vuex)':"const store = {\n  state: { items: [] },\n  commit(item) { this.state.items.push(item); },\n  dispatch(item) { setTimeout(() => this.commit(item), 1000); }\n};\nstore.dispatch('Vue');\nconsole.log('now', store.state.items.length);\nsetTimeout(() => console.log('after 2 s', store.state.items.length), 2000);"};
+el('c-ex').innerHTML='<option value="">Examples</option>'+Object.keys(EX).map(k=>`<option>${esc(k)}</option>`).join('');
+const area=el('c-code'),out=el('c-out');let run=0,base=null,mine=null;
+function line(t,c,ms){const w=out.querySelector('.wait');if(w)w.remove();const d=document.createElement('div');if(c)d.className=c;const s=document.createElement('span');s.textContent=t;d.append(s);if(ms>=20){const m=document.createElement('small');m.textContent='+'+(ms/1000).toFixed(ms<1000?2:1)+' s';d.append(m)}out.append(d);out.scrollTop=out.scrollHeight}
+function fmt(v,deep=0,seen=[]){
+  if(typeof v==='string')return deep?"'"+v+"'":v;if(typeof v==='function')return /^class/.test(Function.prototype.toString.call(v))?'[class '+v.name+']':'[Function'+(v.name?': '+v.name:'')+']';
+  if(v===null||typeof v!=='object')return Object.is(v,-0)?'-0':typeof v==='bigint'?v+'n':String(v);
+  if(v===window)return 'Window';if(v instanceof Error)return v.name+': '+v.message;if(v instanceof Promise)return 'Promise { ... }';if(v instanceof Date)return v.toISOString();if(seen.includes(v))return '[Circular]';if(deep>3)return Array.isArray(v)?'[Array]':'[Object]';
+  const s=[...seen,v];if(Array.isArray(v))return '['+v.map(x=>fmt(x,deep+1,s)).join(', ')+']';
+  if(v instanceof Map)return 'Map('+v.size+') {'+[...v].map(([a,b])=>fmt(a,1,s)+' => '+fmt(b,1,s)).join(', ')+'}';if(v instanceof Set)return 'Set('+v.size+') {'+[...v].map(x=>fmt(x,1,s)).join(', ')+'}';
+  const n=v.constructor&&v.constructor!==Object?v.constructor.name+' ':'',k=Object.keys(v);return n+(k.length?'{ '+k.map(x=>(/^[\w$]+$/.test(x)?x:"'"+x+"'")+': '+fmt(v[x],deep+1,s)).join(', ')+' }':'{}')}
+const mem=()=>{const m=new Map();return{setItem(k,v){m.set(String(k),String(v))},getItem:k=>m.has(String(k))?m.get(String(k)):null,removeItem(k){m.delete(String(k))},clear(){m.clear()},key:i=>[...m.keys()][i]??null,get length(){return m.size}}};
+function env(id,t0){const p=c=>(...a)=>{if(id===run)line(a.map(x=>fmt(x)).join(' '),c,performance.now()-t0)};
+  return{console:{log:p(),info:p(),debug:p(),warn:p('dim'),error:p('er'),table:p(),clear(){out.textContent=''}},localStorage:mem(),sessionStorage:mem(),
+  fetch:u=>new Promise(r=>setTimeout(()=>{const c=+(String(u).match(/status=(\d+)/)||[])[1]||200,body=c<300?{message:'Hello from the simulated API',url:String(u)}:{error:'HTTP '+c};r({ok:c>=200&&c<300,status:c,url:String(u),json:async()=>body,text:async()=>JSON.stringify(body)})},120))}}
+function go(){
+  out.textContent='';run++;const id=run,t0=performance.now();
+  if(base)for(const k of Object.keys(window))if(!base.has(k)){try{if(!delete window[k])window[k]=undefined}catch{window[k]=undefined}}
+  base??=new Set(Object.keys(window));const name='__env'+id;Object.defineProperty(window,name,{value:env(id,t0),configurable:true});
+  const s=document.createElement('script');s.textContent='{const {console,localStorage,sessionStorage,fetch}='+name+';{'+area.value+'\n}}';mine=id;document.body.append(s);s.remove();
+  setTimeout(()=>{if(id===run&&!out.childElementCount)line('No output yet. Use console.log(...) to print a value, or wait if the code has a timer.','dim wait')},600)}
+addEventListener('error',e=>{if(!run)return;const m=(e.message||'').replace(/^Uncaught /,'');line(m,'er');e.preventDefault()});
+addEventListener('unhandledrejection',e=>{if(!run)return;line('Uncaught (in promise) '+fmt(e.reason),'er');e.preventDefault()});
+const keep=()=>{S.code=area.value;save()};
+function load(c){area.value=c;area.scrollTop=0;keep();out.textContent='';run++;line('Predict the output, then press Run.','dim')}
+el('b-run').onclick=go;el('b-back').onclick=()=>el('card').scrollIntoView();el('b-clear').onclick=()=>{area.value='';keep();out.textContent='';run++;area.focus()};el('c-ex').onchange=e=>{if(EX[e.target.value])load(EX[e.target.value]);e.target.value=''};
+area.oninput=keep;area.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();go()}};
+if(S.code)area.value=S.code;else load(EX['Event loop order']);
+filter(true);
+}</script>
+</body></html>

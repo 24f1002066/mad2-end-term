@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>MAD-2 notebook</title>
+<meta name="description" content="Free revision notes for the IIT Madras BS course Modern Application Development II: 37 topics explained from the basics with examples.">
+<meta name="author" content="Abhishek Yadav">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c419e'/%3E%3Cpath d='M8 24V9l8 9 8-9v15' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#3d4a5c,#0b0f15);--bg:light-dark(#fdfdfa,#161c24);--grid:light-dark(#dfe9f2,#212b37);--ink:light-dark(#1d2530,#e4e9ef);--soft:light-dark(#55606e,#a5b0bd);--blue:light-dark(#1c419e,#93b6ff);--red:light-dark(#b81f34,#ff919a);--green:light-dark(#17693f,#7fd6a2);--hi:light-dark(#ffec6e,#6b5d00);--code:light-dark(#f1f4f9,#0f141b);--line:light-dark(#c3cfdb,#364353);--u:#1c6fb8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.62 Kalam,"Patrick Hand",cursive;overflow-x:clip}
+.js{--u:light-dark(#b27900,#e6b13d)}.vue{--u:light-dark(#1c7f56,#5cc798)}.route{--u:light-dark(#6a45b5,#b59af2)}.api{--u:light-dark(#b5304a,#f58a9c)}.async{--u:light-dark(#0c7488,#5cc3d6)}.perf{--u:light-dark(#b8541a,#f2a06d)}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cover,.page{max-width:1060px;margin:0 auto 26px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;box-shadow:0 5px 16px #0006}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);padding:44px 48px;gap:44px;margin-top:24px}
+.label{background:var(--bg);border:3px double var(--blue);padding:22px 24px;align-self:start}
+h1{font:700 58px/1 Caveat,cursive;color:var(--blue);margin:0 0 14px}
+.label dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.label dt{color:var(--soft)}.label dd{margin:0;border-bottom:1.5px solid var(--line)}
+.how{margin:22px 0 0;background:var(--bg)}.how li{margin:4px 0}
+.mt{font:700 26px/1.2 Caveat,cursive;color:var(--blue);margin:10px 0 8px}.map svg{min-width:0;max-width:430px}.map text{font-size:15px}svg .m1{fill:light-dark(#b27900,#e6b13d)}svg path.m2{stroke:light-dark(#1c7f56,#5cc798)}svg text.m2{fill:light-dark(#1c7f56,#5cc798)}svg path.m4{stroke:light-dark(#b5304a,#f58a9c)}svg text.m4{fill:light-dark(#b5304a,#f58a9c)}svg path.m5{stroke:light-dark(#0c7488,#5cc3d6)}svg text.m5{fill:light-dark(#0c7488,#5cc3d6)}svg path.m6{stroke:light-dark(#b8541a,#f2a06d)}svg text.m6{fill:light-dark(#b8541a,#f2a06d)}
+.toc{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:16px;background:var(--bg)}
+.toc>li{break-inside:avoid;margin:0 0 14px}.toc>li>b{display:inline-block;background:var(--u);color:var(--bg);padding:1px 10px;border-radius:3px 10px 10px 3px}
+.toc small{color:var(--soft);font-size:14px}.toc ol{margin:4px 0 0;padding-left:30px}.toc a{color:inherit;text-decoration-color:var(--line)}.toc li.done{color:var(--soft)}.toc li.done::after{content:" \2713";color:var(--green);font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:var(--desk);display:flex;gap:8px;align-items:center;max-width:1060px;margin:0 auto;padding:8px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1}.tabs a{flex:none;background:var(--u);color:light-dark(#fff,#10151c);text-decoration:none;padding:8px 13px;border-radius:9px 9px 3px 3px;min-height:44px;font-size:15px}
+.bar button{flex:none;min-height:44px;font:inherit;font-size:15px;padding:4px 14px;border:2px solid #fff;background:none;color:#fff;border-radius:6px;cursor:pointer}.bar button[aria-pressed=true]{background:#fff;color:#1d2530}
+@media(max-width:1080px){.bar{padding:8px 10px}}
+@media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr);padding:22px 16px;gap:22px;margin-top:0}.toc{columns:1}h1{font-size:46px}}
+</style>
+<style>.go{max-width:1060px;margin:0 auto;padding:12px 10px 0;display:flex;gap:24px}.go a{color:#fff;min-height:44px;display:flex;align-items:center}.go a[aria-current]{text-decoration:none;font-weight:700}@media print{.go{display:none}}</style><nav class="go" aria-label="Site"><a href="index.html">Home</a><a href="notebook.html" aria-current="page">Notebook</a><a href="lab.html">PYQ lab</a></nav><div class="cover"><div><div class="label"><h1>MAD-2 notebook</h1><dl><dt>Notes by</dt><dd>Abhishek Yadav</dd><dt>Course</dt><dd>Modern Application Development II</dd><dt>Institute</dt><dd>IIT Madras BS, Data Science</dd><dt>For</dt><dd>End term revision</dd></dl></div>
+<ol class="how"><li>Read a topic and type its examples out.</li><li>Press <b>Cover notes</b> and answer each red question from memory.</li><li>Tap a covered answer to check it.</li><li>Tick the topic when you can answer everything.</li></ol><p id="prog"></p><h3 class="mt">The whole course in one picture</h3><figure class="map"><svg viewBox="0 0 430 300" role="img" aria-label="Browser with Vue talks to the Flask API; Flask uses a database, a cache, and a Redis broker that feeds a Celery worker"><g><path class="m2" d="M10 40h130v90H10z"/><path class="m4" d="M250 40h160v90H250z"/><path class="m5" d="M250 200h70v60h-70zM350 200h70v60h-70z"/><path class="m6" d="M130 200h80v60h-80z"/><path d="M10 200h80v60H10z"/><path class="m4" d="M146 72h96M232 64l11 8-11 8M244 100h-96M158 92l-11 8 11 8"/><path class="m5" d="M285 134v60M277 184l8 11 8-11M322 230h24M337 223l9 7-9 7"/><path class="m6" d="M262 134l-60 60M203 182l-3 14 13-4"/><path d="M252 124L96 196M103 186l-9 11 14 1"/></g><text x="75" y="76">Browser</text><text x="75" y="100" class="m2">Vue, Router, Vuex</text><text x="330" y="76">Flask API</text><text x="330" y="100" class="m4">login, roles, CORS</text><text x="195" y="62" class="m4">request</text><text x="195" y="122" class="m4">JSON</text><text x="50" y="236">database</text><text x="170" y="236" class="m6">cache</text><text x="285" y="236" class="m5">broker</text><text x="385" y="236" class="m5">Celery</text><text x="75" y="22" class="m1">all in JavaScript</text><text x="330" y="288" class="m5">slow jobs run here</text></svg></figure></div>
+<ol class="toc"><li class="js"><b>JavaScript</b> <small>Weeks 1 to 2</small><ol><li value="1"><a href="#t1">JavaScript in one page</a></li><li value="2"><a href="#t2">Variables, scope and hoisting</a></li><li value="3"><a href="#t3">Types, comparison and truthiness</a></li><li value="4"><a href="#t4">Functions, callbacks and closures</a></li><li value="5"><a href="#t5">Array methods</a></li><li value="6"><a href="#t6">Objects, copies and destructuring</a></li><li value="7"><a href="#t7">The keyword this</a></li><li value="8"><a href="#t8">Classes, prototypes and modules</a></li><li value="9"><a href="#t9">The event loop</a></li><li value="10"><a href="#t10">Promises</a></li><li value="11"><a href="#t11">async, await and fetch</a></li></ol></li><li class="vue"><b>Vue</b> <small>Weeks 3 to 6</small><ol><li value="12"><a href="#t12">Frontend and state</a></li><li value="13"><a href="#t13">The Vue instance and reactivity</a></li><li value="14"><a href="#t14">Directives</a></li><li value="15"><a href="#t15">Methods, computed and watch</a></li><li value="16"><a href="#t16">Components, props and events</a></li><li value="17"><a href="#t17">Slots</a></li><li value="18"><a href="#t18">Lifecycle hooks</a></li><li value="19"><a href="#t19">Browser storage and forms</a></li><li value="20"><a href="#t20">Single file components and testing</a></li></ol></li><li class="route"><b>Router and Vuex</b> <small>Week 7</small><ol><li value="21"><a href="#t21">Vue Router basics</a></li><li value="22"><a href="#t22">Router: nesting, reuse and navigation</a></li><li value="23"><a href="#t23">Vuex</a></li><li value="24"><a href="#t24">State patterns, SPAs and PWAs</a></li></ol></li><li class="api"><b>APIs and security</b> <small>Weeks 5, 8, 12</small><ol><li value="25"><a href="#t25">APIs, REST and status codes</a></li><li value="26"><a href="#t26">GraphQL, markup and JAMStack</a></li><li value="27"><a href="#t27">Login, tokens and roles</a></li><li value="28"><a href="#t28">CORS</a></li><li value="29"><a href="#t29">Cookies and web attacks</a></li><li value="30"><a href="#t30">Passwords, packages and privacy</a></li></ol></li><li class="async"><b>Async jobs and messaging</b> <small>Weeks 9 to 10</small><ol><li value="31"><a href="#t31">Long tasks and message brokers</a></li><li value="32"><a href="#t32">Celery</a></li><li value="33"><a href="#t33">Webhooks</a></li><li value="34"><a href="#t34">Sending news to the browser</a></li></ol></li><li class="perf"><b>Performance and Git</b> <small>Week 11</small><ol><li value="35"><a href="#t35">Measuring speed</a></li><li value="36"><a href="#t36">Caching</a></li><li value="37"><a href="#t37">Scaling, monitoring and Git</a></li></ol></li></ol></div>
+<nav class="bar" aria-label="Sections"><div class="tabs"><a class="js" href="#js">JavaScript</a><a class="vue" href="#vue">Vue</a><a class="route" href="#route">Router and Vuex</a><a class="api" href="#api">APIs and security</a><a class="async" href="#async">Async jobs and messaging</a><a class="perf" href="#perf">Performance and Git</a></div><button id="hide" aria-pressed="false">Cover notes</button></nav>
+<style>
+.anc{scroll-margin-top:70px}
+.page{padding:0 0 22px;border-right:14px solid var(--u)}
+.page header{display:flex;justify-content:space-between;gap:12px;padding:10px 30px;border-bottom:2px solid var(--u);color:var(--soft);font-size:15px;background:var(--bg)}
+h2{font:700 42px/1.1 Caveat,cursive;color:var(--blue);margin:0;padding:18px 30px 10px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr)}
+.row h3{margin:0;padding:10px 18px 14px 30px;font:700 17px/1.45 Kalam,cursive;color:var(--red);border-right:2px solid var(--red)}
+.ans{padding:8px 30px 12px 24px}.ans>:first-child{margin-top:0}
+.ans p,.ans ul,.ans ol{margin:0 0 9px}.ans ul,.ans ol{padding-left:24px}.ans li{margin:2px 0}.ans li::marker{color:var(--u)}
+b,strong{font-weight:700}.ans strong{color:var(--blue)}mark{background:var(--hi);color:inherit;padding:1px 5px}
+code{font:.84em/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+code,pre,samp{font-variant-ligatures:none!important}pre{font:14px/1.6 "JetBrains Mono",Consolas,monospace;background:var(--code);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;margin:4px 0 12px;overflow-x:auto;tab-size:2}pre i{color:var(--green);font-style:normal}
+samp{display:block;white-space:pre-wrap;font:14px/1.6 "JetBrains Mono",Consolas,monospace;margin:-13px 0 12px;padding:8px 14px 8px 84px;border:1.5px solid var(--line);border-top:0;border-radius:0 0 6px 6px;position:relative;background:var(--bg);font-weight:600}
+samp::before{content:"Output";position:absolute;left:14px;font:700 14px/1.6 Kalam,cursive;color:var(--red)}pre:has(+samp){border-radius:6px 6px 0 0}
+.scroll{overflow-x:auto;margin:4px 0 12px;background:var(--bg)}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}td,th{border:1.3px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}th{color:var(--blue)}th:empty{border:0}td code{white-space:nowrap}@media(max-width:760px){td code{white-space:normal}}
+.ans ol.flow{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 30px;margin:6px 0 14px}.flow li{position:relative;margin:0;border:2px solid var(--u);border-radius:9px 5px 10px 6px;padding:4px 12px;background:var(--bg);max-width:270px}
+.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-26px;top:50%;translate:0 -50%;color:var(--u);font:700 20px/1 "JetBrains Mono",monospace}
+figure{margin:4px 0 12px;background:var(--bg);overflow-x:auto}svg{display:block;width:100%;max-width:600px;min-width:480px;height:auto;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg text{stroke:none;fill:var(--ink);font:16px Kalam,cursive;text-anchor:middle}svg .b{stroke:var(--blue)}svg .r{stroke:var(--red)}svg .g{stroke:var(--green)}svg text.b{stroke:none;fill:var(--blue)}svg text.r{stroke:none;fill:var(--red)}svg text.g{stroke:none;fill:var(--green)}
+.sum{margin:12px 30px 12px;padding:12px 16px;border:2px solid var(--blue);background:var(--bg);font-weight:700}.sum b{color:var(--red);margin-right:6px}
+.tick{display:flex;align-items:center;gap:10px;margin:0 30px;min-height:44px;width:max-content;cursor:pointer;background:var(--bg);padding-right:10px}.tick input{width:22px;height:22px;accent-color:var(--u)}
+.cov .ans:not(.show){cursor:pointer;position:relative;min-height:64px;max-height:110px;overflow:hidden}.cov .ans:not(.show)>*{visibility:hidden}.cov .ans:not(.show)::after{content:"Tap to check your answer";position:absolute;inset:6px 24px 6px 14px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--code) 0 12px,var(--grid) 12px 24px);color:var(--soft);border-radius:6px}
+.cov .sum{display:none}
+@media(max-width:760px){.page{border-right-width:7px}.page header{padding:8px 14px;font-size:14px}h2{font-size:34px;padding:14px 14px 6px}.row{grid-template-columns:minmax(0,1fr)}.row h3{border-right:0;border-bottom:2px solid var(--red);padding:12px 0 2px;margin:0 14px 8px}.ans{padding:0 14px 10px}pre,samp{font-size:13px}.sum{margin:10px 14px}.tick{margin:0 14px}table{font-size:14.5px}td,th{padding:4px 7px}}
+@media print{.bar,.how,.tick{display:none}body{background:none}.page{break-before:page;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<main><div id="js" class="anc"></div><section class="page js" id="t1"><header><span>JavaScript</span><span>Week 1</span><span>Topic 1</span></header><h2>JavaScript in one page</h2>
+<div class="row"><h3>What is JavaScript for?</h3><div class="ans"><p>A web page has three parts. <strong>HTML</strong> is the structure (walls of a house), <strong>CSS</strong> is the look (paint), and <strong>JavaScript</strong> is the behaviour (the wiring that makes switches work). It is the only programming language every browser runs.</p>
+<p>In MAD-1, Flask built the whole page and sent it. In MAD-2, Flask sends only <strong>data (JSON)</strong> and JavaScript builds the page in the browser.</p></div></div>
+<div class="row"><h3>Where did it come from?</h3><div class="ans"><ul>
+<li><strong>1995</strong>: made for the Netscape browser as a small "glue" language.</li>
+<li><strong>2005, Ajax</strong> (Asynchronous JavaScript and XML): fetch data in the background and update the page without a reload. Google Maps made it famous.</li>
+<li><strong>ECMAScript</strong> is the official standard (ECMA-262). JavaScript is the version browsers implement.</li>
+<li><strong>ES6 (2015)</strong> added <code>let</code>, <code>const</code>, arrow functions, classes, modules and promises. New versions come every year.</li>
+</ul></div></div>
+<div class="row"><h3>New code, old browser?</h3><div class="ans"><ul>
+<li><strong>Polyfill</strong>: a library that adds a missing feature.</li>
+<li><strong>Compiler</strong> such as Babel: rewrites new syntax as older syntax.</li>
+<li><strong>Electron</strong>: ships its own browser with the app (VS Code does this).</li>
+<li><strong>Node.js</strong> and <strong>Deno</strong> run JS outside the browser.</li>
+</ul></div></div>
+<div class="row"><h3>Statement or expression?</h3><div class="ans"><p>A <strong>statement</strong> does something (<code>if</code>, <code>for</code>). An <strong>expression</strong> gives a value (<code>2 + 3</code>, <code>add(1, 2)</code>), so it can go anywhere a value is needed.</p>
+<p><code>"use strict";</code> at the top of a file turns many silent failures into real errors.</p></div></div>
+<p class="sum"><b>Summary</b> HTML is structure, CSS is style, JS is behaviour. ECMAScript is the standard, ES6 is the big update.</p></section>
+<section class="page js" id="t2"><header><span>JavaScript</span><span>Week 1</span><span>Topic 2</span></header><h2>Variables, scope and hoisting</h2>
+<div class="row"><h3>let, const or var?</h3><div class="ans"><p>A variable is a labelled box that holds a value.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>New value later?</th>
+<th>Lives in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const</code></td>
+<td>No</td>
+<td>the nearest <code>{ }</code> block</td>
+</tr>
+<tr>
+<td><code>let</code></td>
+<td>Yes</td>
+<td>the nearest <code>{ }</code> block</td>
+</tr>
+<tr>
+<td><code>var</code></td>
+<td>Yes</td>
+<td>the whole function</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code>const</code> by default and <code>let</code> when the value must change.</p></div></div>
+<div class="row"><h3>What does const really lock?</h3><div class="ans"><p>Only the <strong>label</strong>, not the contents. A <code>const</code> array or object can still be changed inside.</p>
+<pre>const list = [1, 2];
+list.push(3);
+console.log(list.length);</pre><samp>3</samp>
+<p><code>list = [9]</code> would be a TypeError.</p></div></div>
+<div class="row"><h3>What is scope?</h3><div class="ans"><p>Scope means "where can this name be used?". Think of <code>{ }</code> as a room: <code>let</code> and <code>const</code> stay in the room, <code>var</code> walks out.</p>
+<pre>if (true) {
+  let a = 1;
+  var b = 2;
+}
+console.log(typeof a, b);</pre><samp>undefined 2</samp></div></div>
+<div class="row"><h3>What is hoisting?</h3><div class="ans"><p>Before running, JS notes down all the names, like a teacher reading the register before class.</p>
+<ul>
+<li><code>var</code> is marked present with the value <code>undefined</code>.</li>
+<li><code>let</code> and <code>const</code> are noted but locked until their line runs. Using them early is a <strong>ReferenceError</strong>.</li>
+<li>Function declarations are ready in full, so you can call them above their definition.</li>
+</ul>
+<pre>console.log(x);
+var x = 5;
+console.log(hi());
+function hi() { return 'hello'; }</pre><samp>undefined
+hello</samp></div></div>
+<p class="sum"><b>Summary</b> const locks the label only. let and const stay in their block. var leaks to the function and starts as undefined.</p></section>
+<section class="page js" id="t3"><header><span>JavaScript</span><span>Week 1</span><span>Topic 3</span></header><h2>Types, comparison and truthiness</h2>
+<div class="row"><h3>What are the types?</h3><div class="ans"><p><strong>Primitives</strong>: <code>number</code>, <code>string</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>bigint</code>, <code>symbol</code>. Everything else is an <strong>object</strong>, including arrays and functions.</p>
+<ul>
+<li><code>undefined</code>: no value was given.</li>
+<li><code>null</code>: a programmer set it to empty on purpose.</li>
+</ul></div></div>
+<div class="row"><h3>What does typeof say?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typeof 42</code>, <code>typeof NaN</code></td>
+<td><code>'number'</code></td>
+</tr>
+<tr>
+<td><code>typeof 'hi'</code></td>
+<td><code>'string'</code></td>
+</tr>
+<tr>
+<td><code>typeof undefined</code></td>
+<td><code>'undefined'</code></td>
+</tr>
+<tr>
+<td><code>typeof null</code></td>
+<td><code>'object'</code> (an old bug, kept forever)</td>
+</tr>
+<tr>
+<td><code>typeof [1, 2]</code>, <code>typeof {}</code></td>
+<td><code>'object'</code></td>
+</tr>
+<tr>
+<td><code>typeof function(){}</code></td>
+<td><code>'function'</code></td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>== or ===?</h3><div class="ans"><p><code>==</code> converts types first, then compares. <code>===</code> compares type and value with no conversion.</p>
+<pre>console.log('5' == 5, '5' === 5);
+console.log(null == undefined, null === undefined);
+console.log(NaN == NaN, undefined == NaN);</pre><samp>true false
+true false
+false false</samp>
+<p><code>null</code> and <code>undefined</code> are loosely equal only to each other. <code>NaN</code> equals nothing, not even itself; use <code>Number.isNaN(x)</code>.</p></div></div>
+<div class="row"><h3>What does + do?</h3><div class="ans"><p>With a string on either side, <code>+</code> joins. The signs <code>-</code>, <code>*</code> and <code>/</code> always do maths.</p>
+<pre>console.log('10' + 5, '10' - 5, '3' * 2);
+console.log(1 + 2 + '3', '1' + 2 + 3);
+console.log(undefined + 1);</pre><samp>105 5 6
+33 123
+NaN</samp></div></div>
+<div class="row"><h3>Which values are falsy?</h3><div class="ans"><p>Six common ones: <code>false</code>, <code>0</code>, <code>''</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else is truthy, including <code>[]</code>, <code>{}</code> and <code>'0'</code>.</p>
+<p><code>a || b</code> gives <code>b</code> when <code>a</code> is falsy, which makes a handy default. <code>!!a</code> turns any value into <code>true</code> or <code>false</code>.</p>
+<pre>console.log(null || 'guest', !!'hi', !!0);</pre><samp>guest true false</samp></div></div>
+<p class="sum"><b>Summary</b> typeof null is &#x27;object&#x27;, typeof NaN is &#x27;number&#x27;. === does not convert. + joins if a string is present.</p></section>
+<section class="page js" id="t4"><header><span>JavaScript</span><span>Weeks 1 to 2</span><span>Topic 4</span></header><h2>Functions, callbacks and closures</h2>
+<div class="row"><h3>How do I write a function?</h3><div class="ans"><p>A function is a reusable recipe: inputs in, result out with <code>return</code>.</p>
+<pre>function add(a, b) { return a + b; }        <i>// declaration</i>
+const add2 = function (a, b) { return a + b; }; <i>// expression</i>
+const add3 = (a, b) =&gt; a + b;               <i>// arrow</i></pre>
+<ul>
+<li>An arrow without <code>{ }</code> returns its value by itself.</li>
+<li>An arrow with <code>{ }</code> needs the word <code>return</code>.</li>
+<li>To return an object from a short arrow, wrap it: <code>() =&gt; ({ id: 1 })</code>.</li>
+<li>With no <code>return</code>, a function gives <code>undefined</code>.</li>
+</ul></div></div>
+<div class="row"><h3>What is a callback?</h3><div class="ans"><p>A function you pass to another function so it can be called later. "Ring the bell when you arrive" is a callback.</p>
+<pre>function twice(action) { action(1); action(2); }
+twice(n =&gt; console.log('call', n));</pre><samp>call 1
+call 2</samp></div></div>
+<div class="row"><h3>What is a closure?</h3><div class="ans"><p>A function made inside another function carries a <strong>backpack</strong> holding the outer variables. It keeps the backpack even after the outer function has finished.</p>
+<figure><svg role="img" aria-label="Diagram" viewBox="0 0 520 150"><g><circle cx="60" cy="34" r="18"/><path d="M60 52v52M60 104l-18 34M60 104l18 34M60 70l-24 18"/><path class="b" d="M74 60c0-14 50-14 50 0v46c0 8-50 8-50 0z"/><path class="r" d="M130 82h60M142 74l-12 8 12 8"/><circle cx="330" cy="34" r="18"/><path d="M330 52v52M330 104l-18 34M330 104l18 34M330 70l-24 18"/><path class="b" d="M344 60c0-14 50-14 50 0v46c0 8-50 8-50 0z"/><path class="r" d="M400 82h50M412 74l-12 8 12 8"/></g><text x="22" y="24">a</text><text x="292" y="24">b</text><text x="99" y="90" class="b">2</text><text x="369" y="90" class="b">1</text><text x="236" y="80" class="r">its own</text><text x="236" y="100" class="r">count</text><text x="484" y="80" class="r">another</text><text x="484" y="100" class="r">count</text></svg></figure>
+<pre>function makeCounter() {
+  let count = 0;
+  return () =&gt; { count++; return count; };
+}
+const a = makeCounter();
+const b = makeCounter();
+console.log(a(), a(), b());</pre><samp>1 2 1</samp>
+<p><code>a</code> and <code>b</code> have separate backpacks. <code>count</code> is private: no other code can touch it.</p></div></div>
+<div class="row"><h3>Closures in a loop?</h3><div class="ans"><p>Timers run after the loop ends. <code>var</code> makes <strong>one</strong> shared variable; <code>let</code> makes a <strong>new one for each round</strong>.</p>
+<pre>for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log('var', i), 0);
+for (let j = 0; j &lt; 3; j++) setTimeout(() =&gt; console.log('let', j), 0);</pre><samp>var 3
+var 3
+var 3
+let 0
+let 1
+let 2</samp></div></div>
+<p class="sum"><b>Summary</b> A closure is a function plus the variables it remembers. Each call of the outer function makes a new set.</p></section>
+<section class="page js" id="t5"><header><span>JavaScript</span><span>Week 2</span><span>Topic 5</span></header><h2>Array methods</h2>
+<div class="row"><h3>Which method does what?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Job</th>
+<th>Gives back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map(f)</code></td>
+<td>change every item</td>
+<td>new array, same length</td>
+</tr>
+<tr>
+<td><code>filter(f)</code></td>
+<td>keep items that pass</td>
+<td>new array, maybe shorter</td>
+</tr>
+<tr>
+<td><code>reduce(f, start)</code></td>
+<td>combine into one</td>
+<td>a single value</td>
+</tr>
+<tr>
+<td><code>forEach(f)</code></td>
+<td>just do something</td>
+<td>always <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>find(f)</code></td>
+<td>first match</td>
+<td>the item, or <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>some(f)</code></td>
+<td>does any match?</td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><code>slice(a, b)</code></td>
+<td>copy from a up to, not including, b</td>
+<td>new array</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of these change the original array. <code>push</code>, <code>pop</code>, <code>splice</code> and <code>sort</code> do.</p></div></div>
+<div class="row"><h3>How does reduce work?</h3><div class="ans"><p>The callback gets <code>(total, item, index, array)</code>. Whatever it returns becomes the next <code>total</code>.</p>
+<pre>const marks = [35, 60, 80];
+const sum = marks.reduce((t, m) =&gt; t + m, 0);
+console.log(sum);</pre><samp>175</samp>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>total before</th>
+<th>item</th>
+<th>total after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>35</td>
+<td>35</td>
+</tr>
+<tr>
+<td>2</td>
+<td>35</td>
+<td>60</td>
+<td>95</td>
+</tr>
+<tr>
+<td>3</td>
+<td>95</td>
+<td>80</td>
+<td>175</td>
+</tr>
+</tbody>
+</table></div>
+<p>With no start value, <code>reduce</code> uses the first item as the start.</p>
+<p>An index outside the array gives <code>undefined</code>, and <code>number + undefined</code> is <code>NaN</code>.</p></div></div>
+<div class="row"><h3>How do I read a chain?</h3><div class="ans"><p>Left to right, one step at a time. Write the array after each step.</p>
+<pre>const r = [2, 6, 4, 8].filter(n =&gt; n &gt; 4).map(n =&gt; n * 2);
+console.log(r.join());</pre><samp>12,16</samp>
+<p><code>[2,6,4,8]</code> becomes <code>[6,8]</code> after filter, then <code>[12,16]</code> after map.</p></div></div>
+<p class="sum"><b>Summary</b> map changes all, filter keeps some, reduce makes one, forEach returns undefined.</p></section>
+<section class="page js" id="t6"><header><span>JavaScript</span><span>Week 2</span><span>Topic 6</span></header><h2>Objects, copies and destructuring</h2>
+<div class="row"><h3>How do I read an object?</h3><div class="ans"><p>An object is an ID card: keys and values. Use a <strong>dot</strong> when you know the key, <strong>brackets</strong> when the key is in a variable or has odd characters.</p>
+<pre>const s = { name: 'Asha', roll: 7, 'MAD-2': 80 };
+const k = 'roll';
+console.log(s.name, s[k], s['MAD-2'], s.age);</pre><samp>Asha 7 80 undefined</samp>
+<p>A missing key gives <code>undefined</code>. Assigning to a key adds it or updates it. <code>delete s.roll</code> removes it. <code>Object.keys(s)</code>, <code>Object.values(s)</code> and <code>Object.entries(s)</code> give arrays you can loop over.</p></div></div>
+<div class="row"><h3>What happens with b = a?</h3><div class="ans"><p>For objects and arrays, only the <strong>address</strong> is copied. Both names point to one object, like two remotes for one TV.</p>
+<figure><svg role="img" aria-label="Diagram" viewBox="0 0 520 140"><g><path d="M40 14h70v38H40zM40 86h70v38H40z"/><path class="b" d="M116 34l130 26M233 49l14 11-17 6M116 104l130-22M231 74l15 8-13 11"/><path d="M256 30h180v80H256z"/></g><text x="75" y="40" class="b">a</text><text x="75" y="112" class="b">b</text><text x="346" y="66">{ n: 1 }</text><text x="346" y="92" class="r">one object</text></svg></figure>
+<pre>const a = { n: 1 };
+let b = a;
+b.n = 5;
+console.log(a.n);
+b = { n: 99 };
+console.log(a.n);</pre><samp>5
+5</samp>
+<p>Changing <strong>inside</strong> <code>b</code> changes <code>a</code> too. Giving <code>b</code> a <strong>new object</strong> only moves the <code>b</code> label.</p></div></div>
+<div class="row"><h3>Shallow copy or deep copy?</h3><div class="ans"><p><code>{ ...obj }</code> and <code>[...arr]</code> copy one level. Objects nested inside are still shared.</p>
+<pre>const item = { name: 'Pen', info: { price: 10 } };
+const copy = { ...item };
+copy.name = 'Ink';
+copy.info.price = 50;
+console.log(item.name, item.info.price);</pre><samp>Pen 50</samp>
+<p><code>structuredClone(item)</code> or <code>JSON.parse(JSON.stringify(item))</code> makes a deep copy.</p></div></div>
+<div class="row"><h3>What is destructuring?</h3><div class="ans"><p>Unpacking values into variables in one line. <code>...rest</code> collects whatever is left.</p>
+<pre>const user = { id: 1, name: 'Ravi', city: 'Godda' };
+const { name, ...rest } = user;
+const next = { name, place: rest.city };
+console.log(name, JSON.stringify(rest), JSON.stringify(next));</pre><samp>Ravi {&quot;id&quot;:1,&quot;city&quot;:&quot;Godda&quot;} {&quot;name&quot;:&quot;Ravi&quot;,&quot;place&quot;:&quot;Godda&quot;}</samp>
+<p>Arrays work by position: <code>const [first, second] = [10, 20]</code>.</p></div></div>
+<div class="row"><h3>Map, Set and JSON?</h3><div class="ans"><ul>
+<li><strong>Map</strong>: a dictionary whose keys can be any type: <code>m.set(k, v)</code>, <code>m.get(k)</code>.</li>
+<li><strong>Set</strong>: unique values only: <code>[...new Set([1, 1, 2])]</code> is <code>[1, 2]</code>.</li>
+<li><strong>JSON</strong>: text for sending data. <code>JSON.stringify(obj)</code> makes text, <code>JSON.parse(text)</code> makes an object. Keys need double quotes and trailing commas are not allowed.</li>
+</ul></div></div>
+<p class="sum"><b>Summary</b> = shares an object. Spread copies one level. Destructuring picks out keys, rest keeps the remainder.</p></section>
+<section class="page js" id="t7"><header><span>JavaScript</span><span>Week 2</span><span>Topic 7</span></header><h2>The keyword this</h2>
+<div class="row"><h3>What decides this?</h3><div class="ans"><p><strong>How the function is called</strong>, not where it is written.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th><code>this</code> is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>obj.fn()</code></td>
+<td><code>obj</code>, the thing before the dot</td>
+</tr>
+<tr>
+<td><code>fn()</code> alone</td>
+<td><code>window</code> in a browser, <code>undefined</code> in strict mode</td>
+</tr>
+<tr>
+<td>arrow function</td>
+<td>the <code>this</code> of the code around it</td>
+</tr>
+<tr>
+<td><code>new Car()</code></td>
+<td>the new object</td>
+</tr>
+<tr>
+<td><code>fn.call(x)</code>, <code>apply</code>, <code>bind</code></td>
+<td><code>x</code></td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>What if I take a method out?</h3><div class="ans"><p>It loses its object, because nothing is before the dot any more.</p>
+<pre>const o = { v: 10, get() { return this &amp;&amp; this.v; } };
+const g = o.get;
+console.log(o.get(), g());</pre><samp>10 undefined</samp></div></div>
+<div class="row"><h3>How do arrows behave?</h3><div class="ans"><p>An arrow has <strong>no <code>this</code> of its own</strong>. It borrows from the function it is written in. An object's <code>{ }</code> is not a function, so an arrow placed directly on an object does not see that object.</p>
+<pre>const team = {
+  name: 'CSK',
+  later() { const f = () =&gt; this.name; return f(); }
+};
+console.log(team.later());</pre><samp>CSK</samp>
+<p>In Vue, write methods as normal functions, and use arrows for the callbacks inside them.</p></div></div>
+<div class="row"><h3>call, apply and bind?</h3><div class="ans"><ul>
+<li><code>call(obj, a, b)</code>: run now, arguments one by one.</li>
+<li><code>apply(obj, [a, b])</code>: run now, arguments in an array.</li>
+<li><code>bind(obj, a)</code>: do not run; give back a <strong>new function</strong> with <code>this</code> (and any arguments given) fixed.</li>
+</ul>
+<pre>const calc = { k: 2, go(a, b) { return (a + b) * this.k; } };
+console.log(calc.go.call({ k: 10 }, 1, 2));
+const later = calc.go.bind({ k: 5 }, 1);
+console.log(typeof later, later(3));</pre><samp>30
+function 20</samp></div></div>
+<p class="sum"><b>Summary</b> Look before the dot. No dot means window or undefined. Arrows borrow this. bind returns a function.</p></section>
+<section class="page js" id="t8"><header><span>JavaScript</span><span>Week 2</span><span>Topic 8</span></header><h2>Classes, prototypes and modules</h2>
+<div class="row"><h3>What is a class?</h3><div class="ans"><p>A blueprint for making similar objects. <code>constructor</code> runs when you use <code>new</code>. <code>extends</code> builds on another class, and <code>super(...)</code> must run before <code>this</code> in the child's constructor.</p>
+<pre>class Person {
+  constructor(name) { this.name = name; }
+  hello() { return 'I am ' + this.name; }
+  role() { return 'person'; }
+}
+class Student extends Person {
+  constructor(name, roll) { super(name); this.roll = roll; }
+  role() { return 'student ' + this.roll; }
+}
+const s = new Student('Asha', 7);
+console.log(s.hello(), '/', s.role());
+console.log(s instanceof Student, s instanceof Person);</pre><samp>I am Asha / student 7
+true true</samp>
+<p><code>role</code> in the child <strong>overrides</strong> the parent's. <code>hello</code> is inherited.</p></div></div>
+<div class="row"><h3>What is the prototype chain?</h3><div class="ans"><p>Methods are stored once, on the prototype. When a property is not on the object, JS climbs the chain until it finds it or reaches <code>null</code>.</p>
+<ol class="flow"><li>s</li><li>Student.prototype</li><li>Person.prototype</li><li>Object.prototype</li><li>null</li></ol>
+<pre>class A {} 
+class B extends A {}
+const b = new B();
+console.log(b.__proto__ === B.prototype, B.prototype.__proto__ === A.prototype);</pre><samp>true true</samp>
+<p><code>x instanceof A</code> asks "is <code>A.prototype</code> anywhere on x's chain?".</p></div></div>
+<div class="row"><h3>How do modules work?</h3><div class="ans"><p>Each file keeps its names private until you <code>export</code> them.</p>
+<pre><i>// stats.js</i>
+export const rate = 142;            <i>// named, many allowed</i>
+export default function avg() {}    <i>// default, one per file</i>
+
+<i>// app.js</i>
+import avg, { rate } from './stats.js';
+import * as stats from './stats.js'; <i>// stats.rate</i></pre>
+<p><strong>Named</strong> imports need <code>{ }</code> and the exact name. A <strong>default</strong> import has no braces and any name you like. In a browser, use <code>&lt;script type="module"&gt;</code>.</p></div></div>
+<div class="row"><h3>Older module systems?</h3><div class="ans"><ul>
+<li><strong>CommonJS</strong>: <code>require()</code> and <code>module.exports</code>, loads synchronously, used in Node.js.</li>
+<li><strong>AMD</strong>: loads asynchronously, for browsers.</li>
+<li><strong>ES modules</strong>: today's standard for both.</li>
+</ul>
+<p><strong>npm</strong> installs packages. <strong>Bundlers</strong> (webpack, Vite, Rollup) join many files into a few.</p></div></div>
+<p class="sum"><b>Summary</b> Child methods override, others are inherited. instanceof checks the whole chain. Named imports need braces.</p></section>
+<section class="page js" id="t9"><header><span>JavaScript</span><span>Weeks 2 and 5</span><span>Topic 9</span></header><h2>The event loop</h2>
+<div class="row"><h3>How can one thread do many things?</h3><div class="ans"><p>JS has <strong>one call stack</strong>, like a kitchen with one cook. Slow jobs (timers, network) are given to the browser. When they finish, their callbacks wait in a queue.</p>
+<figure><svg role="img" aria-label="Diagram" viewBox="0 0 560 210"><g><path d="M20 30v150h120V30"/><path class="b" d="M32 144h96v28H32zM32 108h96v28H32z"/><path class="g" d="M320 26h220v44H320z"/><path class="r" d="M320 128h220v44H320z"/><path d="M310 48c-50 0-110 16-160 42M164 78l-15 13 20 3M310 150c-50 0-110-10-160-30M168 116l-18 4 13 14"/></g><text x="80" y="22">call stack</text><text x="80" y="164" class="b">main code</text><text x="80" y="128" class="b">f()</text><text x="430" y="54" class="g">.then, after await</text><text x="430" y="16">microtasks: first, all of them</text><text x="430" y="156" class="r">setTimeout, clicks</text><text x="430" y="196">tasks: one at a time, later</text><text x="236" y="104">event loop</text></svg></figure></div></div>
+<div class="row"><h3>In what order does code run?</h3><div class="ans"><ol>
+<li>All normal (synchronous) code, top to bottom.</li>
+<li>The whole <strong>microtask</strong> queue: <code>.then</code>, <code>.catch</code>, code after <code>await</code>.</li>
+<li><strong>One</strong> task from the task queue: <code>setTimeout</code>, clicks. Then back to step 2.</li>
+</ol>
+<pre>console.log('1');
+setTimeout(() =&gt; console.log('timer'), 0);
+Promise.resolve().then(() =&gt; console.log('promise'));
+console.log('2');</pre><samp>1
+2
+promise
+timer</samp></div></div>
+<div class="row"><h3>What does await do to the order?</h3><div class="ans"><p>Code before the first <code>await</code> runs at once. The code after it waits in the microtask queue.</p>
+<pre>async function f() {
+  console.log('in');
+  await null;
+  console.log('after');
+}
+console.log('start');
+f();
+console.log('end');</pre><samp>start
+in
+end
+after</samp></div></div>
+<div class="row"><h3>How long do timers take?</h3><div class="ans"><p>Timers started together count together. The total time is the longest one, not the sum. A timer started inside another timer adds on.</p></div></div>
+<div class="row"><h3>Concurrent or parallel?</h3><div class="ans"><p><strong>Concurrent</strong>: many jobs in progress, taking turns (one cook, two pots). <strong>Parallel</strong>: many jobs at the same instant (two cooks). Each task also <strong>runs to completion</strong>, so a long loop freezes the page.</p></div></div>
+<p class="sum"><b>Summary</b> Sync first, then all microtasks, then one timer. await sends the rest of the function to the microtask queue.</p></section>
+<section class="page js" id="t10"><header><span>JavaScript</span><span>Week 5</span><span>Topic 10</span></header><h2>Promises</h2>
+<div class="row"><h3>What is a promise?</h3><div class="ans"><p>A canteen token for a value that comes later. It is <strong>pending</strong>, then settles once as <strong>fulfilled</strong> or <strong>rejected</strong>. After that it can never change.</p>
+<pre>new Promise((resolve, reject) =&gt; {
+  resolve('dosa');
+  reject('sorry');
+}).then(v =&gt; console.log(v)).catch(e =&gt; console.log(e));</pre><samp>dosa</samp>
+<p>The function inside <code>new Promise(...)</code> runs immediately.</p></div></div>
+<div class="row"><h3>How does a chain work?</h3><div class="ans"><p>Each <code>.then</code> receives what the previous step returned.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>A step does this</th>
+<th>Next to run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>returns a value</td>
+<td>the next <code>.then</code>, with that value</td>
+</tr>
+<tr>
+<td>returns a promise</td>
+<td>the next <code>.then</code>, after it settles</td>
+</tr>
+<tr>
+<td>returns nothing</td>
+<td>the next <code>.then</code>, with <code>undefined</code></td>
+</tr>
+<tr>
+<td>throws</td>
+<td>the next <code>.catch</code>, skipping <code>.then</code>s</td>
+</tr>
+<tr>
+<td><code>.catch</code> returns a value</td>
+<td>the next <code>.then</code>: the chain has recovered</td>
+</tr>
+</tbody>
+</table></div>
+<pre>Promise.resolve(2)
+  .then(n =&gt; { throw n * 5; })
+  .then(() =&gt; console.log('skipped'))
+  .catch(e =&gt; e + 1)
+  .then(n =&gt; console.log(n))
+  .finally(() =&gt; console.log('done'));</pre><samp>11
+done</samp>
+<p><code>.finally</code> always runs and gets no value.</p></div></div>
+<div class="row"><h3>Many promises at once?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Settles when</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Promise.all</code></td>
+<td>all fulfil, or the first rejects</td>
+<td>array of values</td>
+</tr>
+<tr>
+<td><code>Promise.allSettled</code></td>
+<td>all finish</td>
+<td>array of outcomes</td>
+</tr>
+<tr>
+<td><code>Promise.race</code></td>
+<td>the first one settles</td>
+<td>that result or error</td>
+</tr>
+<tr>
+<td><code>Promise.any</code></td>
+<td>the first one fulfils</td>
+<td>that value</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>all</code> takes as long as its <strong>slowest</strong> member. <code>race</code> ends with the <strong>quickest</strong>.</p>
+<pre>const wait = (ms, v) =&gt; new Promise(r =&gt; setTimeout(() =&gt; r(v), ms));
+const team = Promise.all([wait(30), wait(20)]).then(() =&gt; 'team');
+Promise.race([team, wait(60, 'solo')]).then(w =&gt; console.log(w));</pre><samp>team</samp></div></div>
+<p class="sum"><b>Summary</b> A promise settles once. A throw jumps to catch, and a catch that returns puts the chain back on track.</p></section>
+<section class="page js" id="t11"><header><span>JavaScript</span><span>Week 5</span><span>Topic 11</span></header><h2>async, await and fetch</h2>
+<div class="row"><h3>async and await?</h3><div class="ans"><p><code>async</code> makes a function always return a promise. <code>await</code> pauses <strong>that function only</strong> until a promise settles. Handle errors with <code>try</code> and <code>catch</code>.</p>
+<pre>async function five() { return 5; }
+console.log(five() instanceof Promise);
+five().then(v =&gt; console.log(v));</pre><samp>true
+5</samp>
+<p>Two awaits in a row add up. <code>await Promise.all([a, b])</code> lets them overlap.</p></div></div>
+<div class="row"><h3>How do I call an API?</h3><div class="ans"><pre>async function load() {
+  try {
+    const res = await fetch('/api/students');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } catch (err) {
+    console.log(err.message);
+    return null;
+  }
+}</pre>
+<p>Two steps: <code>fetch</code> gives the <strong>response</strong>, then <code>res.json()</code> gives the <strong>data</strong>. Both are promises.</p></div></div>
+<div class="row"><h3>What about a 404?</h3><div class="ans"><p><code>fetch</code> <strong>fulfils</strong> for any reply, even 404 or 500. <code>res.ok</code> is <code>true</code> only for 200 to 299, so check it yourself. <code>fetch</code> rejects only when there is no usable reply, such as no network or a CORS block.</p></div></div>
+<div class="row"><h3>How do I send data?</h3><div class="ans"><pre>fetch('/api/students', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Asha' })
+});</pre></div></div>
+<div class="row"><h3>fetch or Axios?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>fetch</code></th>
+<th>Axios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install</td>
+<td>built in</td>
+<td><code>npm install axios</code></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><code>await res.json()</code></td>
+<td>ready in <code>res.data</code></td>
+</tr>
+<tr>
+<td>404 or 500</td>
+<td>fulfils, check <code>res.ok</code></td>
+<td>rejects</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>And the DOM?</h3><div class="ans"><p>The <strong>DOM</strong> is the page as a tree of objects. <code>document.querySelector('#id')</code> finds an element, <code>el.textContent = 'Hi'</code> changes its text, and <code>el.addEventListener('click', fn)</code> reacts to events. Vue does this work for you.</p></div></div>
+<p class="sum"><b>Summary</b> fetch, check res.ok, await res.json(). A 404 is not a rejection.</p></section>
+<div id="vue" class="anc"></div><section class="page vue" id="t12"><header><span>Vue</span><span>Week 3</span><span>Topic 12</span></header><h2>Frontend and state</h2>
+<div class="row"><h3>What should a frontend do?</h3><div class="ans"><p>Show the interface and collect input. Business logic and permanent data belong in the backend. A good frontend looks clear, responds fast and adapts to every screen.</p></div></div>
+<div class="row"><h3>What are the three kinds of state?</h3><div class="ans"><p>State is what the app remembers right now.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Shopping site example</th>
+<th>Lives in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System</strong></td>
+<td>all products, users and orders</td>
+<td>server database</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>your cart, login, theme</td>
+<td>your session</td>
+</tr>
+<tr>
+<td><strong>UI</strong> (ephemeral)</td>
+<td>open tab, loading spinner</td>
+<td>this screen, for a moment</td>
+</tr>
+</tbody>
+</table></div>
+<p>HTTP itself is <strong>stateless</strong>: each request is new, so the client or the server must keep track.</p></div></div>
+<div class="row"><h3>Imperative or declarative?</h3><div class="ans"><ul>
+<li><strong>Imperative</strong>: list every step ("find the element, change its text").</li>
+<li><strong>Declarative</strong>: describe the result, and the framework finds the steps.</li>
+</ul>
+<p>The declarative idea in one line: <mark>UI = f(state)</mark>. The screen is a function of the state, like a scoreboard that always shows the current score.</p></div></div>
+<div class="row"><h3>Server pages or a single page?</h3><div class="ans"><p>A <strong>multi-page app</strong> loads a new HTML page on every click. A <strong>single-page app (SPA)</strong> loads once, then changes parts of the page with JS.</p></div></div>
+<p class="sum"><b>Summary</b> State is the app&#x27;s memory. The UI is drawn from it. System, application and UI state differ in size and lifetime.</p></section>
+<section class="page vue" id="t13"><header><span>Vue</span><span>Week 4</span><span>Topic 13</span></header><h2>The Vue instance and reactivity</h2>
+<div class="row"><h3>What does a Vue app look like?</h3><div class="ans"><pre>&lt;div id="app"&gt;
+  &lt;p&gt;{{ msg }}&lt;/p&gt;
+  &lt;button @click="n++"&gt;Clicked {{ n }}&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',                    <i>// the part of the page Vue controls</i>
+  data: { msg: 'Hello', n: 0 }   <i>// reactive values</i>
+});
+&lt;/script&gt;</pre>
+<p>Vue 3 writes <code>Vue.createApp({ data() { return {...} } }).mount('#app')</code>. The ideas are the same. Every instance controls only its own <code>el</code> and its own data.</p></div></div>
+<div class="row"><h3>What is reactivity?</h3><div class="ans"><p>When data changes, the parts of the DOM that use it <strong>update automatically</strong>. You change data and never touch the DOM.</p></div></div>
+<div class="row"><h3>How does Vue notice a change?</h3><div class="ans"><p>Vue 2 replaces each property with a getter and a setter using <code>Object.defineProperty</code>.</p>
+<ol class="flow"><li>you read a value</li><li>getter: track who uses it</li><li>you change it</li><li>setter: trigger an update</li><li>screen redraws</li></ol>
+<p>Vue 3 uses a <code>Proxy</code>. Because Vue 2 sets this up at the start, it does not notice a <strong>new property</strong> added later or an <strong>array item set by index</strong>. Use <code>Vue.set(obj, key, value)</code>, <code>push</code> or <code>splice</code>.</p></div></div>
+<div class="row"><h3>What is the virtual DOM?</h3><div class="ans"><p>A light copy of the page in memory. Vue compares the new copy with the old one ("diffing") and changes only what differs.</p></div></div>
+<div class="row"><h3>MVC or MVVM?</h3><div class="ans"><ul>
+<li><strong>Model</strong>: the data. <strong>View</strong>: what is shown.</li>
+<li><strong>ViewModel</strong>: model data plus extra data for the screen, bound to the view. A Vue instance plays this role.</li>
+<li><strong>Controller</strong> (MVC): takes the user's action and picks what to do. A project can use MVC on the server and MVVM in the browser.</li>
+</ul></div></div>
+<div class="row"><h3>What can go inside double braces?</h3><div class="ans"><p>One expression: <code>{{ price * 2 }}</code> or <code>{{ ok ? 'Yes' : 'No' }}</code>. Tags inside the value are shown as plain text, which keeps the page safe.</p></div></div>
+<p class="sum"><b>Summary</b> Change data, and Vue updates the DOM. Vue 2 uses getters and setters, Vue 3 uses Proxy.</p></section>
+<section class="page vue" id="t14"><header><span>Vue</span><span>Week 4</span><span>Topic 14</span></header><h2>Directives</h2>
+<div class="row"><h3>Which directive does what?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Job</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v-bind</code> or <code>:</code></td>
+<td>connect an attribute to data</td>
+<td><code>:src="photo"</code></td>
+</tr>
+<tr>
+<td><code>v-on</code> or <code>@</code></td>
+<td>listen for an event</td>
+<td><code>@click="save"</code></td>
+</tr>
+<tr>
+<td><code>v-model</code></td>
+<td>two-way link with a form field</td>
+<td><code>&lt;input v-model="name"&gt;</code></td>
+</tr>
+<tr>
+<td><code>v-if</code>, <code>v-else</code></td>
+<td>render only if true</td>
+<td><code>&lt;p v-if="ok"&gt;</code></td>
+</tr>
+<tr>
+<td><code>v-show</code></td>
+<td>show or hide with CSS</td>
+<td><code>&lt;p v-show="ok"&gt;</code></td>
+</tr>
+<tr>
+<td><code>v-for</code></td>
+<td>repeat for each item</td>
+<td><code>v-for="s in list"</code></td>
+</tr>
+<tr>
+<td><code>v-html</code></td>
+<td>insert real HTML</td>
+<td>trusted content only</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>Why does the colon matter?</h3><div class="ans"><p><code>title="name"</code> passes the text "name". <code>:title="name"</code> passes the <strong>value of the variable</strong> <code>name</code>.</p></div></div>
+<div class="row"><h3>v-if or v-show?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>v-if</code></th>
+<th><code>v-show</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When false</td>
+<td>element is <strong>not in the DOM</strong></td>
+<td>in the DOM with <code>display: none</code></td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>more on each switch</td>
+<td>more at first render</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>rarely changes</td>
+<td>toggled often</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>How do I write v-for?</h3><div class="ans"><pre>&lt;li v-for="(s, i) in students" :key="s.id"&gt;{{ i }}: {{ s.name }}&lt;/li&gt;
+&lt;li v-for="(value, key, index) in obj"&gt;{{ key }} = {{ value }}&lt;/li&gt;</pre>
+<p>The standard word is <code>in</code>. <code>:key</code> must be unique, like a roll number, so Vue can follow each item when the list changes.</p></div></div>
+<div class="row"><h3>What are modifiers?</h3><div class="ans"><p>Small additions after a dot: <code>@submit.prevent</code> stops the page reload, <code>@keyup.enter</code> runs on the Enter key, <code>v-model.number</code> stores a number, and <code>v-model.trim</code> removes outer spaces.</p></div></div>
+<div class="row"><h3>How do I bind classes?</h3><div class="ans"><p>Pass an object: the key is the class, the value is a test.</p>
+<pre>&lt;div class="box" :class="{ active: isOn, 'big-text': isBig, off: !isReady }"&gt;</pre>
+<p>A class is added when its value is <strong>truthy</strong>. If <code>isReady</code> is <code>undefined</code>, <code>!isReady</code> is <code>true</code>, so <code>off</code> is added. The plain <code>class="box"</code> stays too.</p></div></div>
+<p class="sum"><b>Summary</b> : reads data, @ listens, v-model does both. v-if removes, v-show hides.</p></section>
+<section class="page vue" id="t15"><header><span>Vue</span><span>Week 4</span><span>Topic 15</span></header><h2>Methods, computed and watch</h2>
+<div class="row"><h3>Which one do I use?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>What it is</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>method</strong></td>
+<td>an action</td>
+<td>every time it is called</td>
+</tr>
+<tr>
+<td><strong>computed</strong></td>
+<td>a value worked out from data</td>
+<td>first use, then only when its inputs change</td>
+</tr>
+<tr>
+<td><strong>watch</strong></td>
+<td>code that reacts to a change</td>
+<td>each time the watched value changes</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>Why is computed special?</h3><div class="ans"><p>It is <strong>cached</strong>. If its inputs have not changed, Vue returns the saved answer without running it again. This saves CPU and speeds up rendering.</p>
+<pre>&lt;p&gt;{{ total }}&lt;/p&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',
+  data: { a: 1, b: 2, clock: 0 },
+  computed: {
+    total() { return this.a + this.b; }   <i>// depends on a and b only</i>
+  },
+  methods: {
+    tick() { this.clock = Date.now(); },  <i>// total does NOT run again</i>
+    grow() { this.a++; }                  <i>// total runs again</i>
+  }
+});
+&lt;/script&gt;</pre></div></div>
+<div class="row"><h3>How do dependencies work?</h3><div class="ans"><p>Vue records every reactive value read while the computed runs. Only those count. Several changes in the same tick are grouped, so the computed runs once for all of them.</p></div></div>
+<div class="row"><h3>When do I need watch?</h3><div class="ans"><p>For side effects: call an API, save to storage, start a timer.</p>
+<pre>watch: {
+  search(newVal, oldVal) { this.load(newVal); },
+  user: { handler() { this.save(); }, deep: true, immediate: true }
+}</pre>
+<p>A watcher does not run at the start unless <code>immediate: true</code>. <code>deep: true</code> also notices changes inside objects. If the new value equals the old one, it does not run.</p></div></div>
+<p class="sum"><b>Summary</b> Computed for values (cached), methods for actions, watch for side effects.</p></section>
+<section class="page vue" id="t16"><header><span>Vue</span><span>Weeks 4 to 5</span><span>Topic 16</span></header><h2>Components, props and events</h2>
+<div class="row"><h3>What is a component?</h3><div class="ans"><p>A reusable piece of the page with its own template, data and methods. Build once, use many times (the <strong>DRY</strong> rule: don't repeat yourself).</p></div></div>
+<div class="row"><h3>How do components talk?</h3><div class="ans"><figure><svg role="img" aria-label="Diagram" viewBox="0 0 520 170"><g><path d="M170 12h180v44H170z"/><path d="M170 116h180v44H170z"/><path class="b" d="M215 60v50M207 98l8 13 8-13"/><path class="r" d="M305 112V62M297 74l8-13 8 13"/></g><text x="260" y="40">parent: owns data</text><text x="260" y="144">child: shows it</text><text x="140" y="90" class="b">props go down</text><text x="392" y="90" class="r">events go up ($emit)</text></svg></figure>
+<ul>
+<li><strong>Parent to child</strong>: <code>props</code>, passed down.</li>
+<li><strong>Child to parent</strong>: <code>$emit</code>, an event going up.</li>
+<li><strong>Siblings</strong>: through the shared parent, or a store.</li>
+</ul>
+<pre><i>&lt;!-- parent --&gt;</i>
+&lt;student-card v-for="s in list" :key="s.id" :student="s" @remove="drop"&gt;&lt;/student-card&gt;
+&lt;script&gt;
+Vue.component('student-card', {
+  props: ['student'],
+  template: `&lt;p&gt;{{ student.name }}
+    &lt;button @click="$emit('remove', student.id)"&gt;x&lt;/button&gt;&lt;/p&gt;`
+});
+<i>// parent method: drop(id) { this.list = this.list.filter(s =&gt; s.id !== id); }</i>
+&lt;/script&gt;</pre>
+<p>The value sent with <code>$emit</code> arrives as the method's argument. In an inline handler it is <code>$event</code>. <code>$emit</code> raises a <strong>Vue</strong> event for the parent, not a DOM event.</p></div></div>
+<div class="row"><h3>Can a child change a prop?</h3><div class="ans"><p>No. Data flows <strong>one way</strong>, down. The child asks with an event, and the parent decides. Then the new value comes back down.</p></div></div>
+<div class="row"><h3>Why is data a function?</h3><div class="ans"><p><code>data() { return {...} }</code> gives each copy its <strong>own</strong> data. One shared object would make every copy change together.</p></div></div>
+<div class="row"><h3>Global or local?</h3><div class="ans"><p><code>Vue.component('name', {...})</code> registers everywhere. <code>components: { StudentCard }</code> registers only in that parent.</p></div></div>
+<p class="sum"><b>Summary</b> Props down, events up. A child never edits a prop. data() gives each copy its own state.</p></section>
+<section class="page vue" id="t17"><header><span>Vue</span><span>Week 4</span><span>Topic 17</span></header><h2>Slots</h2>
+<div class="row"><h3>What is a slot?</h3><div class="ans"><p>A gap in the child's template that the parent fills with HTML, like a photo frame. Text inside <code>&lt;slot&gt;</code> is the <strong>fallback</strong>, shown when the parent gives nothing.</p>
+<pre><i>&lt;!-- child template of card-box --&gt;</i>
+&lt;div&gt;
+  &lt;h3&gt;&lt;slot name="title"&gt;No title&lt;/slot&gt;&lt;/h3&gt;
+  &lt;slot&gt;Nothing here&lt;/slot&gt;
+&lt;/div&gt;
+
+<i>&lt;!-- parent --&gt;</i>
+&lt;card-box&gt;
+  &lt;template v-slot:title&gt;Notice&lt;/template&gt;
+  Exam on Saturday
+&lt;/card-box&gt;</pre>
+<p>Content without a slot name goes to the <strong>default</strong> slot. <code>v-slot</code> alone means <code>v-slot:default</code>, and <code>#title</code> is short for <code>v-slot:title</code>.</p></div></div>
+<div class="row"><h3>What if there are two default slots?</h3><div class="ans"><p>Each one shows the full default content, so it appears twice.</p></div></div>
+<div class="row"><h3>What is a scoped slot?</h3><div class="ans"><p>The child passes data <strong>out</strong> to the parent's slot content.</p>
+<pre><i>&lt;!-- child --&gt;</i>
+&lt;slot name="row" :item="it" :total="count"&gt;&lt;/slot&gt;
+<i>&lt;!-- parent --&gt;</i>
+&lt;template v-slot:row="{ item, total }"&gt;{{ item }} of {{ total }}&lt;/template&gt;</pre>
+<p>Writing <code>v-slot:row="p"</code> also works; then use <code>p.item</code> and <code>p.total</code>.</p></div></div>
+<p class="sum"><b>Summary</b> Slots pass HTML in. Named slots choose the place. Scoped slots hand data back to the parent.</p></section>
+<section class="page vue" id="t18"><header><span>Vue</span><span>Weeks 4 to 5</span><span>Topic 18</span></header><h2>Lifecycle hooks</h2>
+<div class="row"><h3>What is the order?</h3><div class="ans"><figure><svg role="img" aria-label="Diagram" viewBox="0 0 600 180"><g><path d="M8 40h126v64H8zM158 40h126v64H158zM308 40h126v64H308zM458 40h134v64H458z"/><path class="b" d="M136 72h18M146 65l9 7-9 7M286 72h18M296 65l9 7-9 7M436 72h18M446 65l9 7-9 7"/><path class="r" d="M398 108c0 40-54 40-54 4M336 122l8-12 9 11"/></g><text x="71" y="24" class="b">create</text><text x="221" y="24" class="b">mount</text><text x="371" y="24" class="b">update</text><text x="525" y="24" class="b">unmount</text><text x="71" y="66">beforeCreate</text><text x="71" y="92">created</text><text x="221" y="66">beforeMount</text><text x="221" y="92">mounted</text><text x="371" y="66">beforeUpdate</text><text x="371" y="92">updated</text><text x="525" y="66">beforeUnmount</text><text x="525" y="92">unmounted</text><text x="371" y="166" class="r">again for each data change</text></svg></figure>
+<p>Vue 2 calls the last pair <code>beforeDestroy</code> and <code>destroyed</code>.</p></div></div>
+<div class="row"><h3>What is ready at each stage?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Data and methods</th>
+<th>On the page</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>beforeCreate</code></td>
+<td><strong>no</strong> (<code>this.x</code> is <code>undefined</code>)</td>
+<td>no</td>
+<td>rarely used</td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>yes</td>
+<td>no</td>
+<td>start fetching data</td>
+</tr>
+<tr>
+<td><code>beforeMount</code></td>
+<td>yes</td>
+<td>no</td>
+<td>last change before drawing</td>
+</tr>
+<tr>
+<td><code>mounted</code></td>
+<td>yes</td>
+<td>yes (<code>this.$el</code>)</td>
+<td>work with the DOM</td>
+</tr>
+<tr>
+<td><code>updated</code></td>
+<td>yes</td>
+<td>yes, redrawn</td>
+<td>after a data change</td>
+</tr>
+<tr>
+<td><code>beforeUnmount</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>clear timers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values set on <code>this</code> in <code>beforeCreate</code> are replaced when the data is set up.</p></div></div>
+<div class="row"><h3>How do I trace a hook question?</h3><div class="ans"><p>Ignore <code>beforeCreate</code>, start with the values in <code>data</code>, then apply <code>created</code>, <code>beforeMount</code>, <code>mounted</code> in that order, <strong>however they are written in the code</strong>. A change in <code>mounted</code> still reaches the screen, because it causes an update.</p></div></div>
+<div class="row"><h3>Where does an API call go?</h3><div class="ans"><p>In <code>created</code> or <code>mounted</code>. The page appears first with empty data, then updates when the reply comes. Other components are not blocked.</p>
+<pre>data() { return { list: [], loading: true }; },
+async created() {
+  const res = await fetch('/api/items');
+  this.list = await res.json();
+  this.loading = false;
+}</pre></div></div>
+<p class="sum"><b>Summary</b> Create, mount, update, unmount, each with a &quot;before&quot;. Data is ready from created, the DOM from mounted.</p></section>
+<section class="page vue" id="t19"><header><span>Vue</span><span>Week 6</span><span>Topic 19</span></header><h2>Browser storage and forms</h2>
+<div class="row"><h3>Where can the browser keep data?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Size</th>
+<th>Lasts</th>
+<th>Sent to the server?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cookie</strong></td>
+<td>about 4 KB</td>
+<td>until expiry, or browser close</td>
+<td>yes, with matching requests</td>
+</tr>
+<tr>
+<td><strong>sessionStorage</strong></td>
+<td>about 5 MB</td>
+<td>until the tab closes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>localStorage</strong></td>
+<td>about 5 MB</td>
+<td>until deleted</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>IndexedDB</strong></td>
+<td>large</td>
+<td>until deleted</td>
+<td>no; a real database of objects</td>
+</tr>
+</tbody>
+</table></div>
+<p>A refresh keeps both storages. A new tab shares <code>localStorage</code>, not <code>sessionStorage</code>.</p></div></div>
+<div class="row"><h3>How do I use them?</h3><div class="ans"><pre>localStorage.setItem('user', JSON.stringify({ name: 'Asha' }));
+JSON.parse(localStorage.getItem('user')).name;   <i>// 'Asha'</i>
+localStorage.getItem('nothing');                 <i>// null</i>
+localStorage.removeItem('user');
+localStorage.length;                             <i>// number of keys</i>
+localStorage.clear();</pre>
+<p>Everything is stored as a <strong>string</strong>, so <code>getItem('n') + 5</code> joins text and <code>getItem('n') * 2</code> does maths. Vue data itself resets on every reload; load it back in <code>created</code> or <code>mounted</code>.</p></div></div>
+<div class="row"><h3>How do I validate a form?</h3><div class="ans"><ul>
+<li><strong>In the browser</strong>: quick feedback (empty box, wrong email).</li>
+<li><strong>On the server</strong>: always needed, because anyone can bypass the browser.</li>
+</ul>
+<pre>&lt;form @submit.prevent="check" novalidate&gt;
+  &lt;input v-model.trim="email"&gt;
+  &lt;p v-if="error"&gt;{{ error }}&lt;/p&gt;
+&lt;/form&gt;</pre>
+<p><code>.prevent</code> calls <code>preventDefault()</code> and stops the normal submit. <code>novalidate</code> turns off the browser's own checks so yours can run.</p></div></div>
+<p class="sum"><b>Summary</b> localStorage survives closing, sessionStorage ends with the tab, cookies travel to the server. Values are strings.</p></section>
+<section class="page vue" id="t20"><header><span>Vue</span><span>Week 6</span><span>Topic 20</span></header><h2>Single file components and testing</h2>
+<div class="row"><h3>What is a .vue file?</h3><div class="ans"><p>One component in one file with three parts.</p>
+<pre>&lt;template&gt;&lt;p class="t"&gt;{{ name }}&lt;/p&gt;&lt;/template&gt;
+&lt;script&gt;
+export default { props: ['name'] };
+&lt;/script&gt;
+&lt;style scoped&gt;.t { color: teal; }&lt;/style&gt;</pre></div></div>
+<div class="row"><h3>Why use it?</h3><div class="ans"><ul>
+<li>No clash of global component names.</li>
+<li>Real HTML editing instead of long strings.</li>
+<li><code>scoped</code> CSS stays inside the component.</li>
+<li>A build step, so newer JS and tools work.</li>
+</ul>
+<p>Browsers cannot read <code>.vue</code>. <strong>Vite</strong> or <strong>webpack</strong> compiles it to JS and CSS. HTML, CSS and JS are still separate concerns, just in one file.</p></div></div>
+<div class="row"><h3>How are apps tested?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unit</strong></td>
+<td>one component alone</td>
+</tr>
+<tr>
+<td><strong>End-to-end (E2E)</strong></td>
+<td>the whole app, as a user</td>
+</tr>
+<tr>
+<td><strong>Cross-browser</strong></td>
+<td>the app in different browsers</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>fixture</strong> is prepared test data. A <strong>test suite</strong> is a group of tests. Common tools are Jest, Mocha and Chai.</p></div></div>
+<p class="sum"><b>Summary</b> A .vue file holds template, script and style. It must be compiled before a browser can run it.</p></section>
+<div id="route" class="anc"></div><section class="page route" id="t21"><header><span>Router and Vuex</span><span>Week 7</span><span>Topic 21</span></header><h2>Vue Router basics</h2>
+<div class="row"><h3>What does the router do?</h3><div class="ans"><p>It gives each screen of an SPA its own URL and swaps components <strong>without reloading</strong> the page.</p>
+<pre>&lt;div id="app"&gt;
+  &lt;router-link to="/about"&gt;About&lt;/router-link&gt;   <i>&lt;!-- changes the URL --&gt;</i>
+  &lt;router-view&gt;&lt;/router-view&gt;                    <i>&lt;!-- matching component shows here --&gt;</i>
+&lt;/div&gt;
+&lt;script&gt;
+const routes = [
+  { path: '/', component: Home },
+  { path: '/about', component: About },
+  { path: '*', redirect: '/' }        <i>// anything else</i>
+];
+new Vue({ el: '#app', router: new VueRouter({ routes }) });
+&lt;/script&gt;</pre></div></div>
+<div class="row"><h3>How is a route matched?</h3><div class="ans"><p>The <strong>whole path</strong> must match. <code>/user/:id</code> matches <code>/user/5</code>, but not <code>/user</code> or <code>/user/5/edit</code>. Routes are checked in the order they are written, so put the catch-all <code>*</code> <strong>last</strong>. With no match and no catch-all, <code>&lt;router-view&gt;</code> stays empty.</p></div></div>
+<div class="row"><h3>What are params and query?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Route</th>
+<th>Read with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/user/7</code></td>
+<td><code>/user/:id</code></td>
+<td><code>$route.params.id</code> gives <code>'7'</code></td>
+</tr>
+<tr>
+<td><code>/search?q=vue</code></td>
+<td><code>/search</code></td>
+<td><code>$route.query.q</code> gives <code>'vue'</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>props: true</code> on a route passes params to the component as props.</p></div></div>
+<div class="row"><h3>Why route on the client?</h3><div class="ans"><p>Faster changes, no full reload and less work for the server. The weak point is <strong>SEO</strong>: search engines first see an almost empty page.</p></div></div>
+<div class="row"><h3>Hash or history mode?</h3><div class="ans"><ul>
+<li><strong>Hash</strong>: <code>/#/about</code>. The server never sees the part after <code>#</code>, so refresh always works.</li>
+<li><strong>History</strong>: <code>/about</code>. Cleaner, but the server must return <code>index.html</code> for every path.</li>
+</ul></div></div>
+<p class="sum"><b>Summary</b> router-link changes the URL, router-view shows the match. The full path must match, and * goes last.</p></section>
+<section class="page route" id="t22"><header><span>Router and Vuex</span><span>Week 7</span><span>Topic 22</span></header><h2>Router: nesting, reuse and navigation</h2>
+<div class="row"><h3>How do nested routes work?</h3><div class="ans"><p>The parent has its own <code>&lt;router-view&gt;</code>, and <code>children</code> fill it. The page shows <strong>parent and child together</strong>.</p>
+<pre>{ path: '/user/:id', component: User, children: [
+  { path: '', component: Overview },       <i>// /user/10</i>
+  { path: 'orders', component: Orders }    <i>// /user/10/orders</i>
+] }</pre>
+<p>Child paths have no leading <code>/</code>.</p></div></div>
+<div class="row"><h3>What happens when only the id changes?</h3><div class="ans"><p>Going from <code>/user/1</code> to <code>/user/2</code>, the <strong>same component is reused</strong>, not rebuilt. <code>created</code> and <code>mounted</code> do not run again. <code>updated</code> runs if the template uses the changed value.</p>
+<p>To react, watch the route. A computed that reads <code>$route.params</code> updates by itself.</p>
+<pre>watch: {
+  '$route.params.id'(id) { this.load(id); }
+}</pre>
+<p>If you skip this, the component can keep showing the previous item's data.</p></div></div>
+<div class="row"><h3>How do I navigate in code?</h3><div class="ans"><p><code>$route</code> is <strong>where I am</strong>. <code>$router</code> is the <strong>driver</strong>.</p>
+<pre>this.$router.push('/login');                                  <i>// new history entry</i>
+this.$router.push({ name: 'user', params: { id: 5 } });       <i>// /user/5</i>
+this.$router.push({ name: 'user', params: { id: 5 },
+                    query: { tab: 'a' } });                   <i>// /user/5?tab=a</i>
+this.$router.replace('/home');                                <i>// replaces the entry</i>
+this.$router.go(-1);                                          <i>// one step back</i></pre>
+<p>The URL comes from the route's <code>path</code>, never from its <code>name</code>.</p></div></div>
+<div class="row"><h3>How do I protect a page?</h3><div class="ans"><p>A <strong>guard</strong> runs before each navigation.</p>
+<pre>router.beforeEach((to, from, next) =&gt; {
+  if (to.meta.requiresAuth &amp;&amp; !localStorage.getItem('token')) next('/login');
+  else next();
+});</pre>
+<p>If redirects are written in hooks instead, follow the lifecycle: <code>created</code> runs first, then <code>mounted</code>, and the <strong>last redirect decides</strong> the final page.</p></div></div>
+<p class="sum"><b>Summary</b> Nested routes show parent plus child. Param changes reuse the component, so watch $route. push adds, replace swaps.</p></section>
+<section class="page route" id="t23"><header><span>Router and Vuex</span><span>Week 7</span><span>Topic 23</span></header><h2>Vuex</h2>
+<div class="row"><h3>Why a store?</h3><div class="ans"><p>Far-apart components often need the same data. Passing it through many props and events is slow and messy. Vuex keeps shared state in <strong>one place</strong>, like a bank.</p></div></div>
+<div class="row"><h3>What are the four parts?</h3><div class="ans"><figure><svg role="img" aria-label="Diagram" viewBox="0 0 600 190"><g><path d="M10 66h120v48H10zM175 10h120v48H175zM330 66h120v48H330zM175 132h120v48H175z"/><path d="M480 50h110v80H480z" class="g"/><path class="b" d="M100 62c12-20 30-28 68-28M154 26l14 8-14 9M298 34c36 0 50 10 62 28M348 54l12 9 4-15"/><path class="b" d="M104 118c10 24 30 38 64 38M155 148l14 8-14 9"/><path class="b" d="M298 156c30 0 60-10 76-38M362 126l13-10 4 16"/><path class="r" d="M452 90h24M466 82l11 8-11 8"/></g><text x="70" y="96">component</text><text x="235" y="40">action (async)</text><text x="390" y="96">mutation (sync)</text><text x="235" y="162">direct commit</text><text x="535" y="96" class="g">state</text><text x="84" y="26" class="b">dispatch</text><text x="376" y="30" class="b">commit</text></svg></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Role</th>
+<th>Used with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td>the data</td>
+<td><code>this.$store.state.x</code></td>
+</tr>
+<tr>
+<td><code>getters</code></td>
+<td>computed values of the store</td>
+<td><code>this.$store.getters.x</code></td>
+</tr>
+<tr>
+<td><code>mutations</code></td>
+<td>the <strong>only</strong> way to change state, <strong>synchronous</strong></td>
+<td><code>commit('name', value)</code></td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>may be <strong>async</strong>, then commit a mutation</td>
+<td><code>dispatch('name', value)</code></td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>What does a full example look like?</h3><div class="ans"><pre>const store = new Vuex.Store({
+  state: { cart: [] },
+  getters: { size: s =&gt; s.cart.length },
+  mutations: { ADD(state, item) { state.cart.push(item); } },
+  actions: {
+    async addLater({ commit }, item) {
+      await new Promise(r =&gt; setTimeout(r, 1000));
+      commit('ADD', item);
+    }
+  }
+});
+new Vue({
+  el: '#app', store,
+  computed: { cart() { return this.$store.state.cart; } },
+  methods: { add(x) { this.$store.commit('ADD', x); } }
+});</pre></div></div>
+<div class="row"><h3>When does async state change?</h3><div class="ans"><p><code>dispatch</code> returns at once. A <code>console.log</code> on the next line still shows the <strong>old</strong> state. The new value appears after the action commits.</p></div></div>
+<div class="row"><h3>Why must mutations be synchronous?</h3><div class="ans"><p>DevTools records the state before and after each mutation. This gives <strong>time-travel debugging</strong>. An async change would break that record.</p></div></div>
+<div class="row"><h3>What are the map helpers?</h3><div class="ans"><p>They write computed properties and methods for you.</p>
+<pre>computed: { ...Vuex.mapState(['cart']), ...Vuex.mapGetters(['size']) },
+methods:  { ...Vuex.mapMutations(['ADD']), ...Vuex.mapActions(['addLater']) }</pre></div></div>
+<p class="sum"><b>Summary</b> dispatch runs an action, commit runs a mutation, and only mutations change state.</p></section>
+<section class="page route" id="t24"><header><span>Router and Vuex</span><span>Week 7</span><span>Topic 24</span></header><h2>State patterns, SPAs and PWAs</h2>
+<div class="row"><h3>What is one-way data flow?</h3><div class="ans"><ol class="flow"><li>State</li><li>View</li><li>Action</li><li>State</li></ol>
+<p>The view is drawn from state. The user acts, the action changes state, and the view redraws.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Key idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flux</strong></td>
+<td>one-way flow through a dispatcher</td>
+</tr>
+<tr>
+<td><strong>Redux</strong></td>
+<td>one source of truth, read-only state, pure functions make changes</td>
+</tr>
+<tr>
+<td><strong>Elm</strong></td>
+<td>Model, View, Update</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>What does an SPA need from the server?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thin</strong></td>
+<td>only stateless API replies; state is in the browser</td>
+</tr>
+<tr>
+<td><strong>Thick stateful</strong></td>
+<td>the full state of every user</td>
+</tr>
+<tr>
+<td><strong>Thick stateless</strong></td>
+<td>rebuilds state from details in each request; scales well</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>What is a PWA?</h3><div class="ans"><p>A <strong>progressive web app</strong> is a website that can be installed and can work offline.</p>
+<ul>
+<li><strong>Manifest</strong>: name, icons, colours.</li>
+<li><strong>Service worker</strong>: a background script that caches files, answers when offline and receives push messages.</li>
+</ul>
+<p>Many PWAs are SPAs, but neither needs the other.</p></div></div>
+<div class="row"><h3>Web app or native app?</h3><div class="ans"><p>Native apps have the best device access but need separate work for each platform. Web apps are written once, run anywhere and are easy to share.</p></div></div>
+<p class="sum"><b>Summary</b> State to view to action to state. A PWA adds a manifest and a service worker.</p></section>
+<div id="api" class="anc"></div><section class="page api" id="t25"><header><span>APIs and security</span><span>Weeks 5 and 8</span><span>Topic 25</span></header><h2>APIs, REST and status codes</h2>
+<div class="row"><h3>What is an API?</h3><div class="ans"><p>The waiter between the frontend (customer) and the backend (kitchen). The frontend sends a <strong>request</strong>, the API returns a <strong>response</strong>, usually JSON. The backend should never know what the screen looks like. That separation lets one API serve a website and a phone app.</p></div></div>
+<div class="row"><h3>What are the REST ideas?</h3><div class="ans"><ul>
+<li><strong>Client and server</strong> are separate.</li>
+<li><strong>Stateless</strong>: every request carries all it needs, such as a token.</li>
+<li><strong>Cacheable</strong> replies.</li>
+<li><strong>Uniform interface</strong>: URLs name things, methods say the action.</li>
+<li><strong>Layered</strong>: a proxy or cache may sit in between.</li>
+</ul></div></div>
+<div class="row"><h3>Which method for what?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Job</th>
+<th>Safe</th>
+<th>Idempotent</th>
+<th>Usual code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>read</td>
+<td>yes</td>
+<td>yes</td>
+<td>200</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>create</td>
+<td>no</td>
+<td><strong>no</strong></td>
+<td>201</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>replace all</td>
+<td>no</td>
+<td>yes</td>
+<td>200</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>change some fields</td>
+<td>no</td>
+<td>not guaranteed</td>
+<td>200</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>remove</td>
+<td>no</td>
+<td>yes</td>
+<td>204</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Safe</strong> means it changes nothing. <strong>Idempotent</strong> means doing it twice leaves the same result as once.</p></div></div>
+<div class="row"><h3>How do I name URLs?</h3><div class="ans"><p>Nouns, not verbs: <code>GET /students/7</code>, not <code>/getStudent?id=7</code>. Use <code>/courses/5/students</code> for related items, a query string for filters and a version such as <code>/api/v1/</code>.</p></div></div>
+<div class="row"><h3>Which status code?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200, 201, 204</td>
+<td>OK, created, OK with no body</td>
+</tr>
+<tr>
+<td>301, 304</td>
+<td>moved, not modified (use your cached copy)</td>
+</tr>
+<tr>
+<td>400</td>
+<td>bad request, wrong data</td>
+</tr>
+<tr>
+<td><strong>401</strong></td>
+<td><strong>who are you?</strong> no token or a bad one</td>
+</tr>
+<tr>
+<td><strong>403</strong></td>
+<td><strong>I know you, but not allowed</strong></td>
+</tr>
+<tr>
+<td>404, 405</td>
+<td>not found, method not allowed</td>
+</tr>
+<tr>
+<td>500</td>
+<td>the server's code failed</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>How does it look in Flask?</h3><div class="ans"><pre>class StudentAPI(Resource):
+    def get(self, sid):
+        s = Student.query.get_or_404(sid)
+        return {'id': s.id, 'name': s.name}      <i># 200</i>
+
+    def delete(self, sid):
+        db.session.delete(Student.query.get_or_404(sid))
+        db.session.commit()
+        return '', 204
+
+api.add_resource(StudentAPI, '/api/students/&lt;int:sid&gt;')</pre>
+<p>Flask-RESTful calls the function named after the method. A method you did not write gives 405.</p></div></div>
+<p class="sum"><b>Summary</b> URLs are nouns, methods are verbs. 401 is no identity, 403 is no permission. POST is not idempotent.</p></section>
+<section class="page api" id="t26"><header><span>APIs and security</span><span>Week 8</span><span>Topic 26</span></header><h2>GraphQL, markup and JAMStack</h2>
+<div class="row"><h3>What is weak about REST?</h3><div class="ans"><p>It can be <strong>chatty</strong> (many requests for one screen), and each URL returns a fixed shape, so you get too much or too little.</p></div></div>
+<div class="row"><h3>What does GraphQL change?</h3><div class="ans"><p>One endpoint, and the <strong>client names the exact fields</strong> it wants.</p>
+<pre>query { student(id: 7) { name courses { title } } }</pre>
+<ul>
+<li>The server defines <strong>types</strong>, their <strong>fields</strong>, and a function (resolver) for each field.</li>
+<li>One query can combine <strong>many data sources</strong>.</li>
+<li><strong>Query</strong> reads, <strong>mutation</strong> changes data, <strong>subscription</strong> gives live updates.</li>
+<li>Usually sent as <strong>POST</strong> with the query in the body.</li>
+<li>The type system catches wrong queries, and new fields do not need a new API version.</li>
+</ul>
+<p>It does not replace authentication and does not speed up the database by itself.</p></div></div>
+<div class="row"><h3>What are the markup options?</h3><div class="ans"><p>HTML is general but long to type. <strong>Markdown</strong>, <strong>reStructuredText</strong> and <strong>AsciiDoc</strong> are plain-text formats that convert to HTML. <strong>Pandoc</strong> converts between formats.</p></div></div>
+<div class="row"><h3>What is JAMStack?</h3><div class="ans"><p><strong>JavaScript, APIs, Markup</strong>. Pages are built ahead of time as static files, JS adds interaction and APIs supply the data.</p>
+<ul>
+<li><strong>Static site generators</strong>: Next.js, Nuxt, Gatsby (JS based), Jekyll and Hugo (text based).</li>
+<li><strong>CMS</strong>: WordPress stores content and can offer it through a REST API.</li>
+<li><strong>Hydration</strong>: static HTML appears first, then JS attaches the event handlers.</li>
+</ul>
+<p>Prebuilt pages give a fast First Contentful Paint.</p></div></div>
+<p class="sum"><b>Summary</b> GraphQL: one endpoint, exact fields, many sources. JAMStack: prebuilt pages plus JS plus APIs.</p></section>
+<section class="page api" id="t27"><header><span>APIs and security</span><span>Weeks 8 and 12</span><span>Topic 27</span></header><h2>Login, tokens and roles</h2>
+<div class="row"><h3>Authentication or authorisation?</h3><div class="ans"><p><strong>Authentication</strong>: who are you? Failure is <strong>401</strong>. <strong>Authorisation</strong>: what may you do? Failure is <strong>403</strong>.</p></div></div>
+<div class="row"><h3>Session or token?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Session</th>
+<th>Token (JWT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Everyday idea</td>
+<td>cloakroom ticket: the server keeps your record</td>
+<td>wristband: the proof is on you</td>
+</tr>
+<tr>
+<td>Server stores</td>
+<td>a session for each user</td>
+<td>nothing: <strong>stateless</strong></td>
+</tr>
+<tr>
+<td>Sent as</td>
+<td>cookie, automatically</td>
+<td><code>Authorization</code> header, by your code</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>servers must share sessions</td>
+<td>any server can check it</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>What are the steps with JWT?</h3><div class="ans"><ol class="flow"><li>send email and password</li><li>server checks and returns a JWT</li><li>client stores it</li><li>client sends it with every request</li><li>server verifies the signature</li></ol></div></div>
+<div class="row"><h3>What is inside a JWT?</h3><div class="ans"><figure><svg role="img" aria-label="Diagram" viewBox="0 0 560 110"><g><path class="r" d="M10 30h150v44H10z"/><path class="b" d="M185 30h190v44H185z"/><path class="g" d="M400 30h150v44H400z"/></g><text x="85" y="58" class="r">header</text><text x="172" y="66">.</text><text x="280" y="58" class="b">payload</text><text x="387" y="66">.</text><text x="475" y="58" class="g">signature</text><text x="85" y="100">algorithm</text><text x="280" y="100">id, role, exp</text><text x="475" y="100">made with secret key</text></svg></figure>
+<ul>
+<li><strong>Header</strong>: the signing algorithm.</li>
+<li><strong>Payload</strong>: claims such as user id, role and <code>exp</code> (expiry).</li>
+<li><strong>Signature</strong>: made with the server's secret key. It proves nothing was changed.</li>
+</ul>
+<p>The payload is <strong>encoded, not encrypted</strong>. Anyone can read it, so keep passwords out of it. An expired or edited token is refused.</p></div></div>
+<div class="row"><h3>Flask-JWT-Extended?</h3><div class="ans"><pre>@app.route('/login', methods=['POST'])
+def login():
+    name = request.json.get('username')
+    return jsonify(access_token=create_access_token(identity=name))
+
+@app.route('/me')
+@jwt_required()                       <i># no valid token gives 401</i>
+def me():
+    return jsonify(user=get_jwt_identity())</pre>
+<pre>fetch('/me', { headers: { Authorization: 'Bearer ' + token } });</pre></div></div>
+<div class="row"><h3>Flask-Security?</h3><div class="ans"><pre>@app.route('/api/stats')
+@auth_required('token')               <i># 401 without a valid token</i>
+@roles_required('admin')              <i># 403 without the role</i>
+def stats(): ...</pre>
+<p>The token goes in the <code>Authentication-Token</code> header. <code>roles_required('a', 'b')</code> needs <strong>all</strong> roles; <code>roles_accepted('a', 'b')</code> needs <strong>any one</strong>. This is <strong>role-based access control (RBAC)</strong>.</p></div></div>
+<p class="sum"><b>Summary</b> No token is 401, wrong role is 403. JWT is stateless, readable by anyone, and safe from edits.</p></section>
+<section class="page api" id="t28"><header><span>APIs and security</span><span>Weeks 8 and 12</span><span>Topic 28</span></header><h2>CORS</h2>
+<div class="row"><h3>What is an origin?</h3><div class="ans"><p><strong>Protocol + domain + port.</strong> All three must match. <code>http://localhost:5000</code> and <code>http://localhost:8080</code> are different origins.</p></div></div>
+<div class="row"><h3>What is the problem?</h3><div class="ans"><p>The browser's <strong>same-origin policy</strong> stops a page from reading replies from another origin. In development, Vue and Flask usually run on different ports.</p></div></div>
+<div class="row"><h3>What does CORS do?</h3><div class="ans"><p><strong>Cross-Origin Resource Sharing</strong> lets the <strong>server</strong> say which other origins may read its replies.</p>
+<ol class="flow"><li>page on :8080 calls :5000</li><li>server replies with Access-Control-Allow-Origin</li><li>browser compares it with the page&#x27;s origin</li><li>match: JS gets the data; no match: CORS error</li></ol>
+<pre>from flask_cors import CORS
+CORS(app, resources={r'/api/*': {'origins': 'http://localhost:8080'}})</pre>
+<p>The origin listed must be the <strong>frontend's</strong>, with the same port. <code>'*'</code> allows everyone.</p></div></div>
+<div class="row"><h3>What should I remember about it?</h3><div class="ans"><ul>
+<li>The fix is on the <strong>server</strong>, not in Vue.</li>
+<li>The <strong>browser</strong> enforces it. Postman and curl ignore it.</li>
+<li>For PUT, DELETE, JSON bodies or custom headers, the browser first sends an <strong>OPTIONS</strong> request (preflight).</li>
+</ul></div></div>
+<p class="sum"><b>Summary</b> Origin is protocol, domain and port. The server allows, the browser enforces.</p></section>
+<section class="page api" id="t29"><header><span>APIs and security</span><span>Week 12</span><span>Topic 29</span></header><h2>Cookies and web attacks</h2>
+<div class="row"><h3>What do cookie settings mean?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Secure</code></td>
+<td>sent only over HTTPS</td>
+</tr>
+<tr>
+<td><code>HttpOnly</code></td>
+<td>JavaScript cannot read it</td>
+</tr>
+<tr>
+<td><code>SameSite=Strict</code></td>
+<td>not sent with requests started by other sites</td>
+</tr>
+<tr>
+<td><code>SameSite=Lax</code></td>
+<td>also sent when you click a link to the site</td>
+</tr>
+<tr>
+<td><code>Domain=example.com</code></td>
+<td>also sent to subdomains such as <code>static.example.com</code></td>
+</tr>
+<tr>
+<td><code>Max-Age</code></td>
+<td>how long it lives; without it, a session cookie</td>
+</tr>
+</tbody>
+</table></div>
+<pre>resp.set_cookie('sid', value, secure=True, httponly=True, samesite='Strict')</pre>
+<p>Cookies travel with every matching request, so keep them small. <strong>Third-party cookies</strong> come from another site inside the page, such as an ad, and are used for tracking.</p></div></div>
+<div class="row"><h3>What is each attack?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>What happens</th>
+<th>Main defence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XSS</strong></td>
+<td>attacker's script runs inside your page</td>
+<td>treat user text as text; validate; no <code>v-html</code></td>
+</tr>
+<tr>
+<td><strong>CSRF</strong></td>
+<td>another site makes your browser send a request with your cookie</td>
+<td>CSRF token, <code>SameSite</code> cookies</td>
+</tr>
+<tr>
+<td><strong>SQL injection</strong></td>
+<td>form input becomes part of the SQL</td>
+<td>parameterised queries, or an ORM</td>
+</tr>
+<tr>
+<td><strong>DoS, DDoS</strong></td>
+<td>a flood of requests makes the site unavailable</td>
+<td>rate limits, network-level protection</td>
+</tr>
+</tbody>
+</table></div>
+<p>XSS abuses the <strong>page</strong>, CSRF abuses the <strong>cookie</strong>, SQL injection abuses the <strong>database</strong>.</p>
+<pre><i># safe: the value is sent separately and is never read as SQL</i>
+db.session.execute(text('SELECT * FROM user WHERE name = :n'), {'n': name})</pre></div></div>
+<div class="row"><h3>What else protects the browser?</h3><div class="ans"><ul>
+<li><strong>CSP</strong> (Content Security Policy): a header listing where scripts may load from.</li>
+<li><strong>Secure context</strong>: camera, location and service workers need HTTPS.</li>
+<li><strong>Sandbox</strong>: each page runs in a restricted box.</li>
+</ul></div></div>
+<p class="sum"><b>Summary</b> Secure is HTTPS only, HttpOnly blocks JS, SameSite blocks cross-site sending. Escape output, use CSRF tokens, use parameters.</p></section>
+<section class="page api" id="t30"><header><span>APIs and security</span><span>Week 12</span><span>Topic 30</span></header><h2>Passwords, packages and privacy</h2>
+<div class="row"><h3>How are passwords stored?</h3><div class="ans"><p>As a <strong>salted hash</strong>, never as plain text. A hash is one-way, like a fingerprint. The <strong>salt</strong> is random text added first, so equal passwords get different hashes. Use <strong>bcrypt</strong> or <strong>Argon2</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Flask-Security setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SECURITY_PASSWORD_HASH = 'bcrypt'</code></td>
+<td>the hashing algorithm</td>
+</tr>
+<tr>
+<td><code>SECURITY_PASSWORD_SALT</code></td>
+<td>extra secret mixed in</td>
+</tr>
+<tr>
+<td><code>SECRET_KEY</code></td>
+<td>signs sessions and tokens</td>
+</tr>
+<tr>
+<td><code>WTF_CSRF_ENABLED</code></td>
+<td>CSRF check on forms only</td>
+</tr>
+</tbody>
+</table></div>
+<p>NIST advice: prefer long passwords to complicated rules.</p></div></div>
+<div class="row"><h3>What is a supply chain attack?</h3><div class="ans"><p>Harmful code arrives through a <strong>package you depend on</strong>. In <strong>Log4j</strong> (2021), a logging library could be tricked into running remote code. In <strong>faker.js</strong>, the author emptied the package and broke other projects.</p>
+<p>Defences: <strong>pin versions</strong> (<code>flask==3.0.0</code>), <strong>use fewer dependencies</strong>, follow security notices.</p></div></div>
+<div class="row"><h3>Privacy or security?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Privacy</th>
+<th>Security</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who is <strong>allowed</strong> to use my data?</td>
+<td>Is the data <strong>protected</strong>?</td>
+</tr>
+<tr>
+<td>laws, consent, agreements</td>
+<td>code, encryption, monitoring</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PII</strong> is data that identifies a person. <strong>GDPR</strong> covers people's data in the EU; <strong>HIPAA</strong> covers health data in the US. The best protection is to collect less. In the <strong>Cambridge Analytica</strong> case, a quiz app exposed data of millions of Facebook users.</p></div></div>
+<div class="row"><h3>How do I deploy safely?</h3><div class="ans"><ul>
+<li><strong>HTTPS (TLS)</strong> everywhere, also between your own servers.</li>
+<li>Secrets in environment variables or a vault, <strong>never in Git</strong>.</li>
+<li>Log in with <strong>SSH</strong> keys and limit database access.</li>
+<li><strong>CI/CD</strong> tests and deploys automatically.</li>
+<li>Keep useful logs and <strong>rotate</strong> them so the disk does not fill.</li>
+</ul></div></div>
+<p class="sum"><b>Summary</b> Store salted hashes. Pin versions and cut dependencies. Privacy is permission, security is protection.</p></section>
+<div id="async" class="anc"></div><section class="page async" id="t31"><header><span>Async jobs and messaging</span><span>Week 9</span><span>Topic 31</span></header><h2>Long tasks and message brokers</h2>
+<div class="row"><h3>Why are long tasks a problem?</h3><div class="ans"><p>A request that takes two minutes keeps the user waiting and holds a server thread. Flask's development server is <strong>threaded</strong> by default, one thread per request. With <code>threaded=False</code>, requests wait <strong>one after another</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Two requests at once</th>
+<th>A needs 10 s</th>
+<th>B needs 20 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threaded</td>
+<td>done at 10 s</td>
+<td>done at 20 s</td>
+</tr>
+<tr>
+<td>Not threaded</td>
+<td>done at 10 s</td>
+<td>done at <strong>30 s</strong></td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>When should I use a background task?</h3><div class="ans"><p>When the reply does <strong>not</strong> need the result: emails, reports, video processing. If the user needs the answer in that same reply, do the work directly.</p></div></div>
+<div class="row"><h3>What is a message broker?</h3><div class="ans"><p>A post office between programs. The <strong>producer</strong> drops a message, the broker keeps it in a queue, and the <strong>consumer</strong> collects it when ready.</p>
+<ol class="flow"><li>producer</li><li>broker (queue)</li><li>consumer</li></ol>
+<p>Benefits: easy to add servers, handles <strong>traffic spikes</strong>, <strong>batch processing</strong>, retries after failure, and queue length shows the load. If consumers are slower than producers, messages <strong>pile up in the queue</strong>.</p></div></div>
+<div class="row"><h3>Queue or publish/subscribe?</h3><div class="ans"><ul>
+<li><strong>Queue</strong>: each message goes to <strong>one</strong> consumer.</li>
+<li><strong>Pub/sub</strong>: each message goes to <strong>every</strong> subscriber.</li>
+</ul>
+<p><strong>Push queue</strong>: work starts almost at once. <strong>Pull queue</strong>: workers collect tasks at intervals, often in batches.</p></div></div>
+<div class="row"><h3>Which tools?</h3><div class="ans"><p><strong>RabbitMQ</strong> and ActiveMQ follow the <strong>AMQP</strong> standard and are good at routing. <strong>Redis</strong> is an <strong>in-memory</strong> key-value store: very fast, with lists, hashes, sets and pub/sub. It does not use SQL. It can be a cache, a broker and a result store.</p>
+<pre>SET otp:7 "4821" EX 300     (store for 300 seconds)
+GET otp:7
+INCR visits</pre></div></div>
+<p class="sum"><b>Summary</b> A broker decouples programs. Slow consumers mean a growing queue. Redis is in memory and needs no SQL.</p></section>
+<section class="page async" id="t32"><header><span>Async jobs and messaging</span><span>Week 9</span><span>Topic 32</span></header><h2>Celery</h2>
+<div class="row"><h3>What does Celery do?</h3><div class="ans"><p>It runs Python functions in the background.</p>
+<figure><svg role="img" aria-label="Diagram" viewBox="0 0 600 190"><g><path d="M10 50h100v50H10zM170 50h130v50H170zM360 50h100v50H360z"/><path class="g" d="M360 136h130v46H360z"/><path class="r" d="M170 6h130v26H170z"/><path class="b" d="M114 74h50M152 66l13 8-13 8M304 74h50M342 66l13 8-13 8M410 104v26M402 119l8 12 8-12"/><path d="M355 160H60v-54M52 118l8-12 8 12"/><path class="r" d="M235 34v12"/></g><text x="60" y="80">Flask</text><text x="235" y="80">broker (queue)</text><text x="410" y="80">worker</text><text x="425" y="165" class="g">result backend</text><text x="235" y="25" class="r">Beat (schedule)</text><text x="138" y="62" class="b">.delay()</text><text x="200" y="152">status, by task id</text></svg></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Restaurant version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flask</strong></td>
+<td>waiter who takes the order</td>
+</tr>
+<tr>
+<td><strong>Broker</strong> (Redis)</td>
+<td>rail where order slips wait</td>
+</tr>
+<tr>
+<td><strong>Worker</strong></td>
+<td>cook who does the job</td>
+</tr>
+<tr>
+<td><strong>Result backend</strong> (Redis)</td>
+<td>counter where finished dishes wait</td>
+</tr>
+<tr>
+<td><strong>Beat</strong></td>
+<td>clock that adds orders at set times</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>How do I write and call a task?</h3><div class="ans"><pre>celery = Celery('app', broker='redis://localhost:6379/0',
+                backend='redis://localhost:6379/1')
+
+@celery.task
+def make_report(uid):
+    ...                               <i># slow work</i>
+    return f'{uid}.csv'
+
+@app.route('/report', methods=['POST'])
+def start():
+    job = make_report.delay(5)        <i># returns at once</i>
+    return {'id': job.id}, 202        <i># accepted, not finished</i>
+
+@app.route('/report/&lt;tid&gt;')
+def status(tid):
+    r = AsyncResult(tid, app=celery)
+    return {'state': r.status, 'file': r.result if r.successful() else None}</pre>
+<ul>
+<li><code>make_report(5)</code> runs now and blocks. <code>make_report.delay(5)</code> queues it.</li>
+<li><code>apply_async(args=[5], countdown=10)</code> queues it with options.</li>
+<li><code>r.get()</code> waits for the result, so do not call it inside a route.</li>
+</ul>
+<p>The frontend asks the status route every few seconds (<strong>polling</strong>).</p></div></div>
+<div class="row"><h3>How do I schedule jobs?</h3><div class="ans"><pre>celery.conf.beat_schedule = {
+  'daily': {'task': 'app.remind', 'schedule': crontab(hour=18, minute=0)},
+  'monthly': {'task': 'app.report',
+              'schedule': crontab(day_of_month=1, hour=8, minute=0)}
+}</pre>
+<p>Beat only puts tasks on the queue. A worker still has to run them.</p>
+<pre>celery -A app.celery worker --loglevel=info
+celery -A app.celery beat --loglevel=info</pre></div></div>
+<div class="row"><h3>What do projects use it for?</h3><div class="ans"><p>Daily reminders, monthly reports (HTML to PDF, sent by email over <strong>SMTP</strong>) and CSV exports. <strong>MailHog</strong> catches test emails on your own computer.</p></div></div>
+<p class="sum"><b>Summary</b> .delay() queues, a worker runs, Redis carries the message, Beat keeps the schedule.</p></section>
+<section class="page async" id="t33"><header><span>Async jobs and messaging</span><span>Week 10</span><span>Topic 33</span></header><h2>Webhooks</h2>
+<div class="row"><h3>What is a webhook?</h3><div class="ans"><p>"Don't call us, we'll call you." You give another service a URL. When an <strong>event</strong> happens there, it sends an HTTP request, usually <strong>POST</strong>, to your URL.</p>
+<ol class="flow"><li>payment succeeds</li><li>Razorpay sends POST to your URL</li><li>your server replies 200</li><li>your server marks the order paid</li></ol></div></div>
+<div class="row"><h3>How is it different from an API call?</h3><div class="ans"><p>With an API, the client <strong>asks</strong>. With a webhook, the event <strong>triggers</strong> the message. There is no polling. It is server to server and close to real time.</p>
+<pre>@app.route('/hooks/payment', methods=['POST'])
+def paid():
+    if request.headers.get('X-Secret') != SECRET:
+        return '', 403
+    handle.delay(request.get_json())  <i># heavy work goes to the background</i>
+    return '', 200</pre></div></div>
+<div class="row"><h3>What are the rules?</h3><div class="ans"><ul>
+<li>Reply quickly with 200, or 4xx for a problem.</li>
+<li>Keep the message small.</li>
+<li>Check a secret token, so strangers cannot send fake events.</li>
+<li>HTTP itself gives <strong>no storage, no automatic retry and no guaranteed order</strong>. That is the job of a message queue.</li>
+</ul>
+<p>Test with RequestBin, curl, Postman or ngrok (which gives your local server a public URL).</p></div></div>
+<p class="sum"><b>Summary</b> Event happens, POST arrives, reply 200. No polling, no promised order.</p></section>
+<section class="page async" id="t34"><header><span>Async jobs and messaging</span><span>Week 10</span><span>Topic 34</span></header><h2>Sending news to the browser</h2>
+<div class="row"><h3>Why is this hard?</h3><div class="ans"><p>In plain HTTP, the server speaks only when asked. There are five ways around that.</p>
+<figure><svg role="img" aria-label="Diagram" viewBox="0 0 600 236"><g><path d="M20 30v160M110 30v160M170 30v160M260 30v160M320 30v160M410 30v160M470 30v160M570 30v160"/><path class="b" d="M20 44l90 12M20 94l90 12M20 144l90 12"/><path class="r" d="M110 62l-90 12M110 112l-90 12M110 162l-90 12"/><path class="b" d="M170 44l90 12M170 162l90 12"/><path class="r" d="M260 140l-90 12"/><path class="b" d="M320 44l90 12"/><path class="r" d="M410 78l-90 12M410 108l-90 12M410 138l-90 12M410 168l-90 12"/><path class="b" d="M470 44l100 12M470 104l100 12M470 164l100 12"/><path class="r" d="M570 74l-100 12M570 134l-100 12"/></g><text x="65" y="20">short polling</text><text x="215" y="20">long polling</text><text x="365" y="20">SSE</text><text x="520" y="20">WebSocket</text><text x="224" y="100" class="r">waiting</text><text x="300" y="224">left line: browser, right line: server. <tspan fill="var(--blue)">blue: browser sends</tspan>, <tspan fill="var(--red)">red: server sends</tspan></text></svg></figure></div></div>
+<div class="row"><h3>How do they compare?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Direction</th>
+<th>Connection</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Short polling</strong></td>
+<td>browser asks again and again</td>
+<td>new request each time</td>
+<td>task status</td>
+</tr>
+<tr>
+<td><strong>Long polling</strong></td>
+<td>server holds the reply until there is news</td>
+<td>one waiting request</td>
+<td>simple chat</td>
+</tr>
+<tr>
+<td><strong>SSE</strong></td>
+<td>server to browser <strong>only</strong></td>
+<td>one long HTTP <strong>GET</strong></td>
+<td>live scores, progress</td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td><strong>both ways</strong> (full duplex)</td>
+<td>starts with a <strong>GET</strong> handshake, then <code>ws://</code></td>
+<td>chat, games</td>
+</tr>
+<tr>
+<td><strong>Push notification</strong></td>
+<td>server to device, even when the site is closed</td>
+<td>service worker and a provider such as FCM</td>
+<td>alerts</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<div class="row"><h3>How is SSE written?</h3><div class="ans"><pre>@app.route('/stream')
+def stream():
+    def events():
+        for i in range(3):
+            yield f'data: {i}\n\n'        <i># blank line ends each message</i>
+            time.sleep(1)
+    return Response(events(), mimetype='text/event-stream')</pre>
+<pre>const es = new EventSource('/stream');
+es.onmessage = e =&gt; console.log(e.data);  <i>// one message each second</i></pre>
+<p>The browser reconnects by itself if the connection drops.</p></div></div>
+<p class="sum"><b>Summary</b> Polling asks, SSE is a one-way radio, WebSocket is a two-way call. SSE and the WebSocket handshake both use GET.</p></section>
+<div id="perf" class="anc"></div><section class="page perf" id="t35"><header><span>Performance and Git</span><span>Week 11</span><span>Topic 35</span></header><h2>Measuring speed</h2>
+<div class="row"><h3>Speed or scaling?</h3><div class="ans"><p><strong>Speed</strong> is how fast the page is for one user. <strong>Scaling</strong> is how well the server copes with many users.</p></div></div>
+<div class="row"><h3>What slows a page?</h3><div class="ans"><p>The <strong>number of requests</strong>, the <strong>size of files</strong> (images, JS), network distance and heavy JS. Semantic tags do not affect speed, and the number of CSS selectors hardly matters.</p></div></div>
+<div class="row"><h3>What does Lighthouse measure?</h3><div class="ans"><p>A tool in Chrome DevTools that scores Performance, Accessibility, Best Practices and SEO.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FCP</strong> First Contentful Paint</td>
+<td>when does something first appear?</td>
+</tr>
+<tr>
+<td><strong>LCP</strong> Largest Contentful Paint</td>
+<td>when is the main item visible?</td>
+</tr>
+<tr>
+<td><strong>TTI</strong> Time to Interactive</td>
+<td>when can I use it?</td>
+</tr>
+<tr>
+<td><strong>TBT</strong> Total Blocking Time</td>
+<td>how long does JS block clicks?</td>
+</tr>
+<tr>
+<td><strong>CLS</strong> Cumulative Layout Shift</td>
+<td>how much does the page jump?</td>
+</tr>
+<tr>
+<td><strong>Speed Index</strong></td>
+<td>how fast does it fill in?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Newer versions (Lighthouse 10 onwards) no longer score TTI, but the course still lists it. HTTPS belongs to <strong>Best Practices</strong>, not Performance. Database time is not a Lighthouse metric.</p></div></div>
+<div class="row"><h3>How do I make it faster?</h3><div class="ans"><p>Fewer and smaller files (bundle, minify, gzip), lazy loading, pagination, database indexes, a CDN and caching.</p></div></div>
+<p class="sum"><b>Summary</b> Requests and file size matter most. FCP, LCP, TTI, TBT and CLS are performance metrics. HTTPS is not.</p></section>
+<section class="page perf" id="t36"><header><span>Performance and Git</span><span>Week 11</span><span>Topic 36</span></header><h2>Caching</h2>
+<div class="row"><h3>What is caching?</h3><div class="ans"><p>Keeping a stored answer so the slow work is not repeated. The <strong>first</strong> request is always slow (a <strong>miss</strong>). Repeats are fast (a <strong>hit</strong>) until the <strong>timeout</strong>.</p>
+<ol class="flow"><li>request</li><li>look in the cache</li><li>found and fresh (hit): return it</li><li>not found (miss): do the work, store it, return it</li></ol>
+<p>The price is <strong>stale</strong> data. Fix it with a short timeout, or delete the entry when the data changes.</p></div></div>
+<div class="row"><h3>How does Flask-Caching work?</h3><div class="ans"><pre>cache = Cache(app, config={'CACHE_TYPE': 'RedisCache',
+                           'CACHE_REDIS_URL': 'redis://localhost:6379/2'})
+
+@app.route('/top')
+@cache.cached(timeout=60)             <i># route above, cached below</i>
+def top(): ...
+
+@cache.memoize(timeout=300)           <i># one entry per argument</i>
+def summary(uid): ...
+
+cache.delete_memoized(summary, 5)     <i># remove after an update</i></pre>
+<ul>
+<li><code>cached</code> stores one answer per <strong>URL path</strong>. A hit <strong>skips the function</strong>.</li>
+<li><code>memoize</code> stores one answer per set of <strong>arguments</strong>.</li>
+<li>For a normal function, <code>cached</code> needs a <code>key_prefix</code>.</li>
+</ul></div></div>
+<div class="row"><h3>How do I work out total time?</h3><div class="ans"><p>A function takes 4 s and is cached per id. Calls: 7, 8, 7, 7.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>In cache?</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>no</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td>8</td>
+<td>no</td>
+<td>4 s</td>
+</tr>
+<tr>
+<td>7</td>
+<td>yes</td>
+<td>0 s</td>
+</tr>
+<tr>
+<td>7</td>
+<td>yes</td>
+<td>0 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>8 s</strong>. Count the different keys, then check that no timeout passed.</p></div></div>
+<div class="row"><h3>Which backends exist?</h3><div class="ans"><p><code>NullCache</code> (off), <code>SimpleCache</code> (memory of one process), <code>FileSystemCache</code> (disk), <code>RedisCache</code> (shared by all processes).</p></div></div>
+<div class="row"><h3>How does the browser cache?</h3><div class="ans"><ul>
+<li><code>Cache-Control: max-age=3600</code>: reuse for an hour.</li>
+<li><code>no-cache</code>: may store, but <strong>check before reuse</strong>. <code>no-store</code>: do not keep it.</li>
+<li><strong>ETag</strong>: a fingerprint of the file. If unchanged, the server replies <strong>304</strong> with no body.</li>
+</ul>
+<p>A <strong>private</strong> cache is one browser. A <strong>shared</strong> cache (proxy, CDN) serves many users.</p></div></div>
+<p class="sum"><b>Summary</b> First request slow, repeats fast, data may be stale. cached uses the URL, memoize uses the arguments.</p></section>
+<section class="page perf" id="t37"><header><span>Performance and Git</span><span>Week 11 and project</span><span>Topic 37</span></header><h2>Scaling, monitoring and Git</h2>
+<div class="row"><h3>How does a site grow?</h3><div class="ans"><div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Load balancer</strong></td>
+<td>spreads requests over many servers (round robin or least busy)</td>
+</tr>
+<tr>
+<td><strong>CDN</strong></td>
+<td>copies of static files close to users</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>SQLite is weak at many writes; PostgreSQL and MySQL scale further; MongoDB and Cassandra are NoSQL</td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>absorbs sudden spikes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Static content is the same for everyone and easy to cache. Dynamic content differs by user.</p></div></div>
+<div class="row"><h3>How is it monitored?</h3><div class="ans"><p>Server logs, the <strong>ELK</strong> stack (Elasticsearch stores, Logstash collects, Kibana shows), and Grafana with Prometheus or InfluxDB.</p></div></div>
+<div class="row"><h3>Which Git commands do I need?</h3><div class="ans"><ol class="flow"><li>working folder</li><li>git add: staging</li><li>git commit: local history</li><li>git push: GitHub</li></ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>new branch and switch to it</td>
+<td><code>git checkout -b feature</code></td>
+</tr>
+<tr>
+<td>stage changes</td>
+<td><code>git add .</code></td>
+</tr>
+<tr>
+<td>commit</td>
+<td><code>git commit -m "message"</code></td>
+</tr>
+<tr>
+<td>push the branch</td>
+<td><code>git push origin feature</code></td>
+</tr>
+<tr>
+<td>fetch and merge from GitHub</td>
+<td><code>git pull origin main</code></td>
+</tr>
+<tr>
+<td>bring <code>main</code> into my branch</td>
+<td>be on my branch, then <code>git merge main</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>git merge X</code> always brings X <strong>into the branch you are on</strong>. In <code>git push</code>, the remote (<code>origin</code>) comes before the branch.</p></div></div>
+<p class="sum"><b>Summary</b> Balancer, CDN, queue and cache help a site grow. add, commit, push. Merge brings the other branch into yours.</p></section>
+</main>
+<script>{
+const $=s=>[...document.querySelectorAll(s)],K='mad2-done';let done={};
+try{done=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const paint=()=>{$('.toc ol li').forEach(l=>l.classList.toggle('done',!!done['t'+l.value]));const n=Object.values(done).filter(Boolean).length;document.getElementById('prog').textContent=n+' of '+$('.page').length+' topics finished'};
+$('.page').forEach(p=>{const l=document.createElement('label');l.className='tick';const c=document.createElement('input');c.type='checkbox';c.id='c-'+p.id;c.checked=!!done[p.id];c.onchange=()=>{done[p.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch{}paint()};l.append(c,'I can answer this topic from memory');p.append(l)});
+const h=document.getElementById('hide');
+h.onclick=()=>{const on=document.body.classList.toggle('cov');h.setAttribute('aria-pressed',on);h.textContent=on?'Show notes':'Cover notes';$('.ans.show').forEach(a=>a.classList.remove('show'));$('.ans').forEach(a=>{if(on){a.tabIndex=0;a.setAttribute('role','button')}else{a.removeAttribute('tabindex');a.removeAttribute('role')}})};
+const show=a=>{if(document.body.classList.contains('cov'))a.classList.add('show')};
+document.addEventListener('click',e=>{const a=e.target.closest('.ans');if(a)show(a)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.ans')){e.preventDefault();show(e.target)}});
+paint();
+}</script>
+</body></html>
